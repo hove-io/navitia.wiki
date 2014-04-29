@@ -1,7 +1,8 @@
-* Inter-Kraken journeys
-- Stand-alone Autocomplete (with ElasticSearch?)
-** Stand-alone GeoRef (for walk, bike, car journeys)
-** n:m journeys in kraken
-* Real-Time perturbation
-** New service for collecting perturbation: name will be "Chaos" ;-)
-** New service for push information on monitored data
+# Inter-Kraken journeys
+* Stand-alone Autocomplete (with ElasticSearch?)
+* Stand-alone GeoRef (for walk, bike, car journeys)
+* n:m journeys in kraken
+
+# Real-Time perturbation
+* New service for collecting perturbation: name will be "Chaos" ;-)
+* New service for push information on monitored data
