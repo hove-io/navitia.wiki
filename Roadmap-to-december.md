@@ -1,3 +1,6 @@
+# Universal Date-time
+* Add UTC_time_offsets properties on stop_points, admin data...
+
 # Inter-Kraken journeys
 * Stand-alone Autocomplete (with ElasticSearch?)
 * Stand-alone GeoRef (for walk, bike, car journeys)
