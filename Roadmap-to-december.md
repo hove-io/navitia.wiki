@@ -8,7 +8,7 @@
 # New Real-Time perturbation collecting service
 * New service for collecting perturbation: name will be "Chaos" ;-)
 * New service to push information on monitored data
-* This new service will be connected to the current router disruptions avoidance system un navitia
+* This new service will be connected to the current router disruptions avoidance system in navitia
 
 # Inter-Kraken journeys
 * Stand-alone Autocomplete (with ElasticSearch?)
