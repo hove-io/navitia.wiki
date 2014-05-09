@@ -7,6 +7,8 @@ Navitia is written in python/c++, here are some alternatives:
 
 If you want to know the next features we are working on, take a look at [roadmap-to-december](https://github.com/CanalTP/navitia/wiki/Roadmap-to-december)
 
-And if you want to spend a little time, here is a [kind of navitia history](https://github.com/CanalTP/navitia/wiki/history).
+Now, if you want some technical specifications :
+* [https://github.com/CanalTP/navitia/wiki/Architecture](architecture overview)
+* we are currently working on lots of documentations, so stay tuned!
 
-Now, if you want some technical specifications, we are currently  translating them... Stay tuned !
+And if you want to spend a little time, here is a [kind of navitia history](https://github.com/CanalTP/navitia/wiki/history).
