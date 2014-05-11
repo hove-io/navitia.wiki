@@ -17,4 +17,4 @@ The second fiddles are:
 * GTFS2Ed which is able to put public transport data into Ed 
 * Perturbations' connectors whom job is to translate different kind of perturbations into navitia's model
 * Ed2nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
-* nav2RT (whom real name should be nav2RT2nav, but...) who can take RT data in Ed, planned data from the "data.nav.lz4" files and feed Kraken with a new "data.nav.lz4" with some structuring perturbations
+* nav2RT (whom real name should be nav2RT2nav, but...) who can take RT data in Ed, planned data from the "data.nav.lz4" files and feed Kraken with a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary)
