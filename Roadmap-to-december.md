@@ -18,6 +18,9 @@
 # and some nice sweet stuff
 * isochron maps
 * KML feeding to describe different routes of buses or trains
+* transfer time optimizations on multimodal journeys
+** train to metro to train > minimize time on first connection 
+** bus to bus > maximize connection time on multiple equivalent choice
 
 
 to be continued...
