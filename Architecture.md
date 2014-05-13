@@ -7,7 +7,7 @@ Navitia is made of 6 main modules:
 
 * Kraken is the c++ core
 * Jörmungandr is the python frontend
-* Tyr is the back-office boss
+* Tÿr is the back-office boss
 * Brokk, the postapp, is able to take and deliver all messages between all components
 * Ed is the postgres database
 * Sindri can persist real time perturbations in Ed
