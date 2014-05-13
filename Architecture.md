@@ -22,12 +22,14 @@ The second fiddles shown on the previous diagram, are:
 # [Jormungandr](http://en.wikipedia.org/wiki/Jormungandr)
 Jormungandr is the ws frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
 Jormungandr is multitenancy: its lonely instance is sharing by every Kraken instances and the reddis data cache. 
-It can thereby process journeys between distinct Kraken workers.
+It could soon thereby process journeys between distinct Kraken workers.
 
 # [Brokk](http://en.wikipedia.org/wiki/Brokk)
 Brokk is a broker. It is a [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq) one. It assumes most of exchange between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purpose.
 
-_Il ne devrait y avoir qu’un seul exchange partagé par toutes les instances, c’est le topic qui détermine les instances ciblés. Par défaut le topic utilisé s’appelle “navitia”. Chaque application doit créer l’exchange avant de l’utiliser, sa configuration est la suivante:_
+There is only one shared exchange for every Kraken instances. The topic defines every targeted instances.
+
+_Par défaut le topic utilisé s’appelle “navitia”. Chaque application doit créer l’exchange avant de l’utiliser, sa configuration est la suivante:_
 
     type : topic
     durable: True
