@@ -2,7 +2,7 @@ Navitia: travel information since 1998 !
 
 Yep, but in 1998, there were no REST web-services. So when we made Obiti (navitia's grandfather) we designed it like a service which could provide HTML response. Straight. Without css (didn't know what it was). And of course, without js. In fact, it has been designed by a self-made-student, a musichanical engineer and a foody biologist. Written in Pascal, the only technology provided during French studies in the 1990's ;-)
 
-So Obiti's algorithm (multi-modal, but only for a medium city perimeter) was a little crappy, and the source was not so beautiful. But we were so proud that we managed to convince Keolis to use it on web-sites. It was kind a revolution in 1998 \o/
+So Obiti's algorithm (multi-modal, but only for a medium city perimeter) was a little crappy, and the source was not so beautiful. But we were so proud that we managed to convince [Keolis](http://www.keolis.com/) to use it on web-sites. It was kind a revolution in 1998 \o/
 
 Until we had to put some more data in it.
 
