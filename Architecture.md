@@ -19,32 +19,38 @@ The second fiddles shown on the previous diagram, are:
 * Ed2nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
 * nav2RT which is describe below...
 
-# [Jormungandr](http://en.wikipedia.org/wiki/Jormungandr)
-Jormungandr is the ws frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
-Jormungandr is multitenancy: its lonely instance is sharing by every Kraken instances and the reddis data cache. 
+# [Jörmungandr](http://en.wikipedia.org/wiki/Jormungandr)
+Jörmungandr is the ws frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
+Jörmungandr is multitenancy: its lonely instance is sharing by every Kraken instances and the reddis data cache. 
 It could soon thereby process journeys between distinct Kraken workers.
+
+# Kraken
+Kraken is the intelligent service :-). It plans journeys, find times, process isochron... One Kraken instance stays for a specific region. Jormungandr can managed many Kraken, each one stands for a regions. 
+So: Jormungandr can be load-balanced, Kraken can be load balanced, and Jormungandr can managed many distinct regional Kraken. Huh ?
 
 # [Brokk](http://en.wikipedia.org/wiki/Brokk)
 Brokk is a broker. It is a [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq) one. It assumes most of exchange between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purpose.
 
 There is only one shared exchange for every Kraken instances. The topic defines every targeted instances.
 
-_Par défaut le topic utilisé s’appelle “navitia”. Chaque application doit créer l’exchange avant de l’utiliser, sa configuration est la suivante:_
+The default topic is called "navitia". Every application has to create the exchange before use it, using the following configuration:
 
     type : topic
     durable: True
 
-_Chaque message envoyé doit être associé a un topic(routing_key) précis, pour le temps réel le format est le suivant: “realtime.contributor”. Pour les communication intra-instance le format est le suivant: “instance_name.type.etc”, typiquement l’ordre de rechargement envoyé par pyed à kraken est associé à la clé suivante: “instance_name.task.reload”_
+Every sent message must be associated with a specific topic (routing_key):
+* For real-time, the format is as follows: "realtime.contributor"
+* For intra-instance communication, the format is as follow "instance_name.type.etc". For example, Tÿr send a reload message to Kraken with the following key: "instance_name.task.reload"
 
 # [Sindri](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
-Sindri persists real time events in Ed database. It only SQL persists them, Kraken are feeding straight by Brokk (well, actually not now, but in a few weeks :) )
+Sindri persists real time events in Ed database. It only SQL-persists them, every Kraken instances are feeding straight by Brokk (well, actually not now, but in a few weeks :) )
 Sindri receives real time events via Brokk.
 
 Related connectors (like the next-to-come Chaos) have to transform specific formats into Navitia diagram model and to publish results on Brokk.
 
-_Chaque Contributeur temps réel se voit associé un topic, sous la forme : realtime.contributeur Le connecteur publie les événements sur l’exchange AMQP global (par défaut navitia) avec ce topic, ce qui permet à toutes les instances intéressé de pouvoir recevoir ces flux._
+Every real-time provider is associated with a topic, formatted as "realtime.provider". Specific real-time connectors (as the upcoming ws Chaos) publish their event on the global RabbitMQ exchange ("navitia" by default) using their topic. All subscribers can then receive these events.
 
-_Les éléments insérés dans l’exchange doivent etre persistant ce qui se réalise en fixant la propriété delivry_mode à 2. Ceci permettra à Sindri de gérer la reprise sur incident_
+Failover is managed with a "delivery_mode=2" Sindri configuration. It will then persist messages from the exchange to Ed.
 
 # Ed
 ED is the main database, which store 
@@ -60,4 +66,4 @@ gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference
 
 ## nav2RT
 (whom real name should be nav2RT2nav, but...)
-nav2RT can read real time data in Ed, then planned data from the "data.nav.lz4" files and then feed Kraken with a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary)
+nav2RT reads real-time data in Ed, then reads planned data from the "data.nav.lz4" files and then write a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary). Every Kraken subscribing the concerned region will be fed by this new "data.nav.lz4"
