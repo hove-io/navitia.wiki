@@ -29,8 +29,8 @@ Brokk is a broker. It is a [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq) one
 
 _Il ne devrait y avoir qu’un seul exchange partagé par toutes les instances, c’est le topic qui détermine les instances ciblés. Par défaut le topic utilisé s’appelle “navitia”. Chaque application doit créer l’exchange avant de l’utiliser, sa configuration est la suivante:_
 
-    _type : topic_
-    _durable: True_
+    type : topic
+    durable: True
 
 _Chaque message envoyé doit être associé a un topic(routing_key) précis, pour le temps réel le format est le suivant: “realtime.contributor”. Pour les communication intra-instance le format est le suivant: “instance_name.type.etc”, typiquement l’ordre de rechargement envoyé par pyed à kraken est associé à la clé suivante: “instance_name.task.reload”_
 
