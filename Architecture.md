@@ -19,23 +19,13 @@ The second fiddles shown on the previous diagram, are:
 * Ed2nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
 * nav2RT wich is describe below...
 
-# jormungandr
-_Jormungandr est le web service il interprète les demandes, effectue les appels à kraken afin de constituer la réponse puis se charge de la mettre en forme en fonction de l’interface demandé_
+# [Jormungandr](http://en.wikipedia.org/wiki/Jormungandr)
+Jormungandr is the ws frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
+Jormungandr is multitenancy: its lonely instance is sharing by every Kraken instances and the reddis data cache. 
+It can thereby process journeys between distinct Kraken workers.
 
-_Contrairement aux autres applications Jormungandr est partagé entre toutes les instances Navitia, ce qui lui permettra à terme de calculer des itinéraires sur plusieurs régions._
-
-#Tyr
-
-# Sindri
-_Sindri est un service dont le rôle est d’enregistrer dans ED les événements temps réels. A terme ces événements alimenterons directement kraken, et ne seront enregistré dans ED que pour la reprise sur incident_
-
-_Sindri reçoit les événements via le broker AMQP sous forme de message ProtocolBuffer._
-
-_Les types d’évènements gérer sont les suivants:_
-_* message AT_
-
-# Brokk
-_Aussi connu sous le nom de broker, nous utilisons RabbitMQ pour assurer ce rôle. La majorité des échanges entre les composants doivent passer par lui, seul la communication entre Jormungandr et Kraken utilise zmq, principalement pour des raisons de performance._
+# [Brokk](http://en.wikipedia.org/wiki/Brokk)
+Brokk is a broker. It is a [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq) one. It assumes most of exchange between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purpose.
 
 _Il ne devrait y avoir qu’un seul exchange partagé par toutes les instances, c’est le topic qui détermine les instances ciblés. Par défaut le topic utilisé s’appelle “navitia”. Chaque application doit créer l’exchange avant de l’utiliser, sa configuration est la suivante:_
 
@@ -43,6 +33,16 @@ _Il ne devrait y avoir qu’un seul exchange partagé par toutes les instances, 
     _durable: True_
 
 _Chaque message envoyé doit être associé a un topic(routing_key) précis, pour le temps réel le format est le suivant: “realtime.contributor”. Pour les communication intra-instance le format est le suivant: “instance_name.type.etc”, typiquement l’ordre de rechargement envoyé par pyed à kraken est associé à la clé suivante: “instance_name.task.reload”_
+
+# [Sindri](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
+Sindri persists real time events in Ed database. It only SQL persists them, Kraken are feeding straight by Brokk (well, actually not now, but in a few weeks :) )
+Sindri receives real time events via Brokk.
+
+Related connectors (like the next-to-come Chaos) have to transform specific formats into Navitia diagram model and to publish results on Brokk.
+
+_Chaque Contributeur temps réel se voit associé un topic, sous la forme : realtime.contributeur Le connecteur publie les événements sur l’exchange AMQP global (par défaut navitia) avec ce topic, ce qui permet à toutes les instances intéressé de pouvoir recevoir ces flux._
+
+_Les éléments insérés dans l’exchange doivent etre persistant ce qui se réalise en fixant la propriété delivry_mode à 2. Ceci permettra à Sindri de gérer la reprise sur incident_
 
 # Ed
 ED is the main database, which store 
@@ -58,8 +58,3 @@ gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference
 
 ## nav2RT
 (whom real name should be nav2RT2nav, but...) who can take RT data in Ed, planned data from the "data.nav.lz4" files and feed Kraken with a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary)
-_Les connecteurs ont pour tache d’interpréter les différents format existant et de publier sur AMQP les événements associés_
-
-_Chaque Contributeur temps réel se voit associé un topic, sous la forme : realtime.contributeur Le connecteur publie les événements sur l’exchange AMQP global (par défaut navitia) avec ce topic, ce qui permet à toutes les instances intéressé de pouvoir recevoir ces flux._
-
-_Les éléments insérés dans l’exchange doivent etre persistant ce qui se réalise en fixant la propriété delivry_mode à 2. Ceci permettra à Sindri de gérer la reprise sur incident_
