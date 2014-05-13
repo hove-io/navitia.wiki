@@ -17,7 +17,7 @@ The second fiddles shown on the previous diagram, are:
 * gtfs2Ed which is able to put public transport data into Ed 
 * Perturbations' connectors whom job is to translate different kind of perturbations into navitia's model
 * Ed2nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
-* nav2RT wich is describe below...
+* nav2RT which is describe below...
 
 # [Jormungandr](http://en.wikipedia.org/wiki/Jormungandr)
 Jormungandr is the ws frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
