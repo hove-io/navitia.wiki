@@ -13,7 +13,7 @@ Navitia is made of 6 main modules:
 * Sindri can persist real time perturbations in Ed
 
 The second fiddles shown on the previous diagram, are:
-* OSM2Ed which can fill Ed with some nodes and ways form OpenStreetMap database (take extracts from [http://download.geofabrik.de/](openstreetmap extract form geofabrik) for example)
+* OSM2Ed which can fill Ed with some nodes and ways form OpenStreetMap database (take extracts from [openstreetmap extract form geofabrik](http://download.geofabrik.de/) for example)
 * gtfs2Ed which is able to put public transport data into Ed 
 * Perturbations' connectors whom job is to translate different kind of perturbations into navitia's model
 * Ed2nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
