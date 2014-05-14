@@ -33,7 +33,7 @@ Brokk is a broker. It is a [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq) one
 
 There is only one shared exchange for every Kraken instances. The topic defines every targeted instances.
 
-The default topic is called "navitia". Every application has to create the exchange before use it, using the following configuration:
+The default Exchange is called "navitia". Every application has to create the exchange before use it, using the following configuration:
 
     type : topic
     durable: True
