@@ -20,20 +20,20 @@ The second fiddles shown on the previous diagram, are:
 * nav2RT which is describe below...
 
 # [Jörmungandr](http://en.wikipedia.org/wiki/Jormungandr)
-Jörmungandr is the ws frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
-Jörmungandr is multitenancy: its lonely instance is sharing by every Kraken instances and the reddis data cache. 
+Jörmungandr is the web service frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
+Jörmungandr is multitenancy: its lonely instance handle every Kraken instances and the reddis data cache. 
 It could soon thereby process journeys between distinct Kraken workers.
 
 # Kraken
-Kraken is the intelligent service :-). It plans journeys, find times, process isochron... One Kraken instance stays for a specific region. Jormungandr can managed many Kraken, each one stands for a regions. 
+Kraken is the intelligent service :-). It plans journeys, find times, process isochron... One Kraken instance handle a specific region. Jormungandr can managed many Kraken, each one stands for a regions. 
 So: Jormungandr can be load-balanced, Kraken can be load balanced, and Jormungandr can managed many distinct regional Kraken. Huh ?
 
 # [Brokk](http://en.wikipedia.org/wiki/Brokk)
-Brokk is a broker. It is a [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq) one. It assumes most of exchange between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purpose.
+Brokk is a broker based on [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq). It assumes most of the exchanges between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purpose.
 
 There is only one shared exchange for every Kraken instances. The topic defines every targeted instances.
 
-The default Exchange is called "navitia". Every application has to create the exchange before use it, using the following configuration:
+The default Exchange is called "navitia". Every application has to create the exchange before using it, using the following configuration:
 
     type : topic
     durable: True
@@ -53,7 +53,7 @@ Every real-time provider is associated with a topic, formatted as "realtime.prov
 Failover is managed with a "delivery_mode=2" Sindri configuration. It will then persist messages from the exchange to Ed.
 
 # Ed
-ED is the main database, which store 
+ED is the main database, which stores 
 * theorical, adaptative and real time public transport data
 * geographical and geocoding data
 
