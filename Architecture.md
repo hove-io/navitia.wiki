@@ -29,7 +29,7 @@ Kraken is the intelligent service :-). It plans journeys, find times, process is
 So: Jormungandr can be load-balanced, Kraken can be load balanced, and Jormungandr can managed many distinct regional Kraken. Huh ?
 
 # [Brokk](http://en.wikipedia.org/wiki/Brokk)
-Brokk is a broker based on [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq). It assumes most of the exchanges between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purpose.
+Brokk is the navitia instance of [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq). It assumes most of the exchanges between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purpose.
 
 There is only one shared exchange for every Kraken instances. The topic defines every targeted instances.
 
@@ -43,14 +43,12 @@ Every sent message must be associated with a specific topic (routing_key):
 * For intra-instance communication, the format is as follow "instance_name.type.etc". For example, Tÿr send a reload message to Kraken with the following key: "instance_name.task.reload"
 
 # [Sindri](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
-Sindri persists real time events in Ed database. It only SQL-persists them, every Kraken instances are feeding straight by Brokk (well, actually not now, but in a few weeks :) )
-Sindri receives real time events via Brokk.
+Sindri receives real time events via Brokk to persists them from the exchange to Ed database. It manages thereby real-time failover. 
+It only SQL-persists real-time event (from the exchange to Ed): every Kraken instances are feeding straight by Brokk (well, actually not now, but in a few weeks :) )
 
 Related connectors (like the next-to-come Chaos) have to transform specific formats into Navitia diagram model and to publish results on Brokk.
 
 Every real-time provider is associated with a topic, formatted as "realtime.provider". Specific real-time connectors (as the upcoming ws Chaos) publish their event on the global RabbitMQ exchange ("navitia" by default) using their topic. All subscribers can then receive these events.
-
-Failover is managed with a "delivery_mode=2" Sindri configuration. It will then persist messages from the exchange to Ed.
 
 # Ed
 ED is the main database, which stores 
