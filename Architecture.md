@@ -23,6 +23,7 @@ The second fiddles shown on the previous diagram, are:
 Jörmungandr is the web service frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
 Jörmungandr is multitenancy: its lonely instance handle every Kraken instances and the reddis data cache. 
 It could soon thereby process journeys between distinct Kraken workers.
+Jörmungandr makes also messages to store statistical data.
 
 # Kraken
 Kraken is the intelligent service :-). It plans journeys, find times, process isochron... One Kraken instance handle a specific region. Jormungandr can manage many Kraken, each one stands for a region. 
@@ -65,3 +66,6 @@ gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference
 ## nav2RT
 (whom real name should be nav2RT2nav, but...)
 nav2RT reads real-time data in Ed, then reads planned data from the "data.nav.lz4" files and then write a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary). Every Kraken subscribing the concerned region will be fed by this new "data.nav.lz4"
+
+# Stat_persistor
+The function is in the name. 
