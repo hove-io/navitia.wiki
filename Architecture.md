@@ -1,4 +1,4 @@
-# Tada !
+# Tada!
 
 ![navitia's architecture](https://docs.google.com/drawings/d/197ZGh8VZ7n9d3IMTtLVP25fJ6gOnhujI8vp3izuBzO0/pub?w=1394&h=710)
 
