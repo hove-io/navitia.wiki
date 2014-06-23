@@ -2,9 +2,6 @@
 * Add UTC_time_offsets properties on stop_points, admin data...
 * After that, we will be able to do everything with real-time information
 
-# Real-time information wrapper
-* To enhance /departures and /arrivals services with SIRI/stop_monitoring information
-
 # New Real-Time perturbation collecting service
 * New service for collecting perturbations: name will be "Chaos".
 * New service to push information on monitored data
