@@ -20,7 +20,7 @@ The second fiddles shown on the previous diagram, are:
 * nav2RT which is describe below...
 
 # [Jörmungandr](http://en.wikipedia.org/wiki/Jormungandr)
-Jörmungandr is the web service frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the good response.
+Jörmungandr is the web service frontend. Spelling out request, it chooses the right worker (the right Kraken instance, but maybe another kind of worker in the future), requests it, waits for the answer and formats the right response.
 Jörmungandr is multitenancy: its lonely instance handle every Kraken instances and the reddis data cache. 
 It could soon thereby process journeys between distinct Kraken workers.
 Jörmungandr makes also messages to store statistical data.
