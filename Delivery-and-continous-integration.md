@@ -1,12 +1,11 @@
 # Standard worflow  after code modification
 
-* after an accepted pull request (with a brief message and some unit test from the author)
+after a pull request (accepted because including a brief message and some unit tests from the author...)
 * we build a new version
 * then launch the unit tests
 * then launch the integration tests
-* all of that after each pull request
 
-And every 2 week, the delivery on our platforms starts...
+And every 2 weeks, the delivery on our platforms starts...
 
 * every 2 mondays, our quality-team tests the new version in real condition during a week
 * after that Canal TP customers can test this new version on our customer platform, with their front-end applications
