@@ -9,8 +9,8 @@ If you want to know the next features we are working on, take a look at [roadmap
 
 Now, if you want some technical specifications :
 * [Architecture overview](https://github.com/CanalTP/navitia/wiki/Architecture)
-* [How it works](https://github.com/CanalTP/navitia/wiki/How-does-navitia-works)
-* we are currently working on lots of documentations, so stay tuned!
+* [How it works](https://github.com/CanalTP/navitia/wiki/How-navitia-works)
+* We are currently working on lots of documentations, so stay tuned!
 
 
 And if you want to spend a little time, here is a [kind of navitia history](https://github.com/CanalTP/navitia/wiki/history).
