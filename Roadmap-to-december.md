@@ -7,7 +7,9 @@ From july 2014, we have worked a lot on itineraries quality, so we have been a b
 
 # New Real-Time perturbation collecting service
 * New service for collecting perturbations: name will be "Chaos".
+> Done \o/
 * New service to push information on monitored data
+> For next year...
 * This new service will be connected to the current router disruptions avoidance system in navitia
 > Nearly done \o/
 
@@ -23,6 +25,7 @@ From july 2014, we have worked a lot on itineraries quality, so we have been a b
 * KML feeding to describe different routes of buses or trains
 > Done \o/
 * isochron maps
+> Well, not really maps, but we have isochron ;-)
 * transfer time optimizations on multimodal journeys (maximize connection time on multiple equivalent choice; train to metro to train > minimize time on first connection...)
 > Done \o/
 
