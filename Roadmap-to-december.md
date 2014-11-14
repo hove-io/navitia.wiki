@@ -2,8 +2,8 @@ From july 2014, we have worked a lot on itineraries quality, so we have been a b
 
 # Universal Date-time
 * Add UTC_time_offsets properties on stop_points, admin data...
-* After that, we will be able to do everything with real-time information
 > Done \o/
+* After that, we will be able to do everything with real-time information
 
 # New Real-Time perturbation collecting service
 * New service for collecting perturbations: name will be "Chaos".
