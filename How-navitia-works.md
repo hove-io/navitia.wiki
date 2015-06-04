@@ -11,6 +11,7 @@ And some sexy other things such as "isochrones".
 # places
 This service is based on a [3-grams algorithm](http://en.wikipedia.org/wiki/N-gram).
 Here is the different phases of searching
+
 1. init
 2. ghost word management (such as "in", "the", "on"...)
 3. alias management
