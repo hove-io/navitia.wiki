@@ -85,7 +85,7 @@ Thank you!
 
 ## Pull request
 
-When you think the feature is complete, you need to fetche the latest modifications on canaltp/dev and pushe the branch on your github repository. Then open a new pull request between the feature branch and canaltp/dev.
+When you think the feature is complete, you need to fetch the latest modifications on canaltp/dev and push the branch on your github repository. Then open a new pull request between the feature branch and canaltp/dev.
 
 A notification is send by github to ask for review and the continuous integration platform build the branch and check if all tests still pass.
 
