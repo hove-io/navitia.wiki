@@ -15,8 +15,7 @@ Every modification, even the smallest one has to be done on a new branch.
 
 The feature branches have to be forked from dev.
 
-**TODO IMAGE**
-
+[[/images/feature_branches.png]]
 
 I want to | Git command  | Comment
 ----------|--------------|--------
@@ -34,16 +33,13 @@ Every dev should have his own github repository. It reduces the potential mistak
 
 By convention we use **origin** as our personal repository and **canaltp** (or **upstream**) as the central one.
 
-![](/images/feature_branch.png)
-
-
-**TODO IMAGE**
+[[/images/all_repo.png]]
 
 For dev purpose, no pushes are done on the central repository. The central modifications are fetched on the central repository and rebased on the local branches. The features are pushed on the personal repository and merged via pull request.
 
 The workflow is:
 
-**TODO IMAGE**
+[[/images/repos.png]]
 
 You can add a new remote in your repository: `git remote add <remote_name> <remote_url>`
 
@@ -92,11 +88,11 @@ A notification is send by github to ask for review and the continuous integratio
 
 Build failed in Jenkins: click on "Details" to see the error.
 
-**TODO IMAGE**
+[[/images/build_failed.PNG]]
 
 Build sucess, the branch can bo merged after review.
 
-**TODO IMAGE**
+[[/images/build_ok.PNG]]
 
 # Releases
 
@@ -104,7 +100,7 @@ Build sucess, the branch can bo merged after review.
 
 When the source code in the **dev** branch reaches a stable point and is ready to be released, the **dev** branch is merged into the release one.
 
-**TODO IMAGE**
+![[/images/release.png]]
 
 To help the release process a python script is available in the repository: script_release.py (`python script_release.py major|minor|hotfix canaltp`)
 
@@ -114,13 +110,9 @@ When a production environment has a serious problem that cannot wait for the nex
 
 A hotfix branch branches from the **release** branch and is merged back in the **release** AND **dev** branch.
 
-**TODO IMAGE**
+![[/images/hotfixes.png]]
 
 To ease the hotfix process, the script_release.py can be also used (python script_release.py hotfix)
-
-## Deployment
-
-TODO
 
 # Tips
 
