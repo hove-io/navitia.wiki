@@ -1,3 +1,5 @@
+{:toc}
+
 # Basic flow
 
 Our git workflow is based on a slightly modified version of the [famous git flow](http://nvie.com/posts/a-successful-git-branching-model/) backed with pull request. If you haven’t read this great article, please do so before going further..
