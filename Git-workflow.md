@@ -22,6 +22,7 @@ I want to | Git command  | Comment
 create new branch|`git checkout -b my_feaure dev`|it's just a branch, no file updated here
 update remote repository information| `git fetch canaltp` |get last change on github/canaltp
 update file with last update|`git rebase canaltp/dev`|get last modification on files
+update git submodule if needed|`git submodule update`|Update the submodules
 Commit| <ul><li>`git add some_files`</li><li>`git commit`</li></ul> |
 push on remote | `git push origin my_feature` |
 Get latest dev modifications | <ul><li>`git fetch`</li><li>`get rebase canaltp/dev`</li><li>or if your branch track canaltp/dev: <ul><li>`git pull --rebase`</ul></li></li></ul>| <ul><li>get remove changes</li><li>integration of changes</li></ul> 
@@ -43,7 +44,7 @@ The workflow is:
 
 You can add a new remote in your repository: `git remote add <remote_name> <remote_url>`
 
-eg: `git remove add canaltp git@github.com:CanalTP/navitia.git`
+eg: `git remove add canaltp https://github.com/CanalTP/navitia.git`
 
 your configuration file (.git/config) should contains:
 ```
@@ -51,9 +52,11 @@ your configuration file (.git/config) should contains:
 url = git@github.com:bob/navitia.git
 fetch = +refs/heads/*:refs/remotes/origin/*
 [remote "canaltp"]
-url = git@github.com:CanalTP/navitia.git
+url = https://github.com/CanalTP/navitia.git
 fetch = +refs/heads/*:refs/remotes/canaltp/*
 ```
+
+Note: A nice trick is to define the canaltp remote as https and not ssh, this way you need to authenticate to push on the canaltp repository, and thus you cannot do this by mistake
 
 ## Commit
 
