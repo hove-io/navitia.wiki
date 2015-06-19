@@ -62,7 +62,7 @@ Note: A nice trick is to define the canaltp remote as https and not ssh, this wa
 
 Ready to share you work with the amazing worldwide community of navitia? Then you have to choose carefully your commit message.
 
-First, you have to prefix your commit. Here are the different prefix:
+First, you have to prefix your commit. Here are the different prefixes:
 
 * "Doc:"
 * "Georef:"
