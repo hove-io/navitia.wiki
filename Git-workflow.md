@@ -34,6 +34,11 @@ Every dev should have his own github repository. It reduces the potential mistak
 
 By convention we use **origin** as our personal repository and **canaltp** (or **upstream**) as the central one.
 
+|image|commentaire
+------|-----------
+![Image of Yaktocat](images/feature.tif)|bob
+
+
 **TODO IMAGE**
 
 For dev purpose, no pushes are done on the central repository. The central modifications are fetched on the central repository and rebased on the local branches. The features are pushed on the personal repository and merged via pull request.
