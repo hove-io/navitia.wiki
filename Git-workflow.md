@@ -34,9 +34,7 @@ Every dev should have his own github repository. It reduces the potential mistak
 
 By convention we use **origin** as our personal repository and **canaltp** (or **upstream**) as the central one.
 
-|image|commentaire
-------|-----------
-![Image of Yaktocat](images/feature.tif)|bob
+![](images/feature_branch.png)|bob
 
 
 **TODO IMAGE**
