@@ -27,13 +27,13 @@ We use [boost unit test](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html
 Nothing much to say here.
 
 # Whole Service tests
-Those tests test whole logical components. Each component is tested in a different way, but sometimes there are helpers to ease the tests creation.
+Those tests check whole logical components. Each component is tested in a different way, but sometimes there are helpers to ease the tests creation.
 
 The core of Navitia is it's public transport routing algorithm, thus it's the most tested component of the lot.
 
 The creation of a test data-set can be a pain, so data-set builders have been developed.
 
-The main one is the public transport dataset builder.
+The main one is the public transport data-set builder.
 
 ## Public transport data-set builder
 The build helper can be found in `source/ed/build_helper.h`.
@@ -57,7 +57,7 @@ b.vj("B")("stop4", "8:10"_t, "8:10"_t)("stop5", "8:15"_t, "8:30"_t)("stop6", "8:
 b.connection("stop5", "stop6", "2"_min);
 ```
 
-Refer to `source/ed/build_helper.h` for all of the builder capability. Lot's of use examples can be found in `source/routing/tests/`
+Please refer to `source/ed/build_helper.h` for all of the builder capabilities. Lot's of use examples can be found in `source/routing/tests/`
 
 ## Routing data-set builder
 The same kind of builder have been made to build street network routing graph. It can be found in `source/georef/tests/builder.h`. It has been made with the same parenthesis operator logic.
@@ -86,7 +86,7 @@ b("a", "b", 10_s) // 10 seconds to go from a to b
 ## Kraken - Jörmungandr
 The interactions between **Jörmungandr** (the python front end) and **kraken** (the c++ core) are essential in Navitia, so we created a test mechanism to check those parts.
 
-The aim of those tests are to test the API call for some given krakens.
+The aim of those tests are to check the API call for some given krakens.
 
 The general idea is that several krakens are poped with tests data-set. The krakens can be found in `source/tests`.
 The data-set are mainly created using both previously seen data-set builders.
@@ -99,13 +99,13 @@ The krakens are poped once by feature and killed at the end at the end of all th
 
 For one fixture several tests method can be added. The classic test method consist on one or more api call, followed by some assert on the api response. Some generic response structure checker are available in `source/jormungandr/tests/check_utils.py` (`is_valid_stop_area`, `is_valid_date`, ...).
 
-Note: remember that the tests need to be independents, so no side effects in the tests!
+Note: remember that the tests need to be independents, no side effects in the tests!
 
 To understand the mechanisms, let's look at a test:
 
 ```python
 @dataset(["main_routing_test", "empty_routing_test"])  # -> krakens to load for this test fixture
-class TestOverlappingCoverage(AbstractTestFixture):  # -> all test fixture must inherit from this class 
+class TestOverlappingCoverage(AbstractTestFixture):  # -> all test fixtures must inherit from this class 
 
     def test_journeys(self):
         """  # -> Note: it's important to add a comment explaining the purpose of the test
@@ -144,7 +144,7 @@ Note: Artemis is not free software yet because of some data-set licenses.
 
 Artemis check non regression on the whole navitia architecture. It starts from some data sets (Gtfs, Ntfs, OSM, POIs, ...) and check the stability of the API responses.
 
-Due to it's broad test responsibility, the Artemis test are quite long and quite difficult to analyze on error. You really want to add as many unit test/integration test before not to have too many failing Artemis tests!
+Due to it's broad test responsibility, the Artemis test are quite long and quite difficult to analyze on error. You really want to add as many unit tests/integration tests as you can not to have too many failing Artemis tests!
 
 The architecture of Artemis is quite close to the Kraken/Jörmungandr integration tests with test fixture representing data-sets and test methods on those.
 
