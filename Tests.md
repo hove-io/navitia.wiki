@@ -1,5 +1,5 @@
 # Architecture overview
-In order to understand the tests organization, you need to have a reminder of the navitia architecture.
+In order to understand the tests organization, you need to have a reminder of the **Navitia** architecture.
 
 [[/images/tests/simple_archi_for_tests.png]]
 
@@ -15,15 +15,14 @@ The whole system is tested by non regression tests (Artemis).
 [[/images/tests/tests_navitia.png]]
 
 When adding tests, it's really important to test as few functionality as possible.
-When unit tests are not enough, whole service test are available. They test the output of a service with a given input. After those tests there are integration tests that test several services together.
-The last layer of test is Artemis, our non regression tests.
-Artemis test the whole navitia architecture, starting from several datasets and testing non regression on the API responses.
+When unit tests are not enough, whole service tests are available. They test the output of a service with a given input. After those tests there are integration tests that test several services together.
+The last layer of test is **Artemis**, our non regression tests.
+**Artemis** tests the whole **Navitia* architecture, starting from several data-sets and testing non regression on the API responses.
 
-
-When running tests (`make test`), all the tests but Artemis are run. Artemis is in a separate repository and is run continuously on the navitia repository since it's duration is quite important.
+When running tests (`make test`), all the tests but **Artemis** are run. **Artemis** is in a separate repository and is run continuously on the navitia repository since it's duration is quite important.
 
 # Unit tests
-We use [boost unit test](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf.html) for the c++ unit test framework and  [nose test](https://nose.readthedocs.org/en/latest/) as the python test framework. When possible we use [doc test](https://docs.python.org/2/library/doctest.html) as function documentation.
+We use [boost unit test](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf.html) for the c++ unit test framework and  [nose test](https://nose.readthedocs.org/en/latest/) as the python test framework. When possible we use [doc test](https://docs.python.org/2/library/doctest.html) as functions documentation.
 
 Nothing much to say here.
 
