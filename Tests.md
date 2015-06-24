@@ -1,9 +1,12 @@
 # Architecture overview
 In order to understand the tests organization, you need to have a reminder of the navitia architecture.
 
-**TODO** schema
+[[/images/tests/simple_archi_for_tests.png]]
 
 Navitia has a micro service oriented architecture. Each service is tested with unit test/whole service tests. The integration between some services is tested by integration tests. The whole system is tested by non regression tests (Artemis).
+
+
+[[/images/tests/tests_navitia.png]]
 
 When adding tests, it's really important to test as few functionality as possible.
 When unit tests are not enough, whole service test are available. They test the output of a service with a given input. After those tests there are integration tests that test several services together.
