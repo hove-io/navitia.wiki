@@ -14,10 +14,10 @@ The whole system is tested by non regression tests (Artemis).
 
 [[/images/tests/tests_navitia.png]]
 
-When adding tests, it's really important to test as few functionality as possible.
+When adding tests, it's really important to test as few functionality as possible (to avoid side-effects when adding feature).
 When unit tests are not enough, whole service tests are available. They test the output of a service with a given input. After those tests there are integration tests that test several services together.
 The last layer of test is **Artemis**, our non regression tests.
-**Artemis** tests the whole **Navitia* architecture, starting from several data-sets and testing non regression on the API responses.
+**Artemis** tests the whole **Navitia** architecture, starting from several data-sets and testing non regression on the API responses.
 
 When running tests (`make test`), all the tests but **Artemis** are run. **Artemis** is in a separate repository and is run continuously on the navitia repository since it's duration is quite important.
 
@@ -95,7 +95,7 @@ The Jörmungandr counter parts contains the tests mechanism and can be found in 
 
 The tests are grouped by fixtures. Each fixture depends on some data-sets that match the build-in kraken's names.
 
-The krakens are poped once by feature and killed at the end at the end of all the fixture tests.
+The krakens are poped once by feature and killed at the end of all the fixture tests.
 
 For one fixture several tests method can be added. The classic test method consist on one or more api call, followed by some assert on the api response. Some generic response structure checker are available in `source/jormungandr/tests/check_utils.py` (`is_valid_stop_area`, `is_valid_date`, ...).
 
