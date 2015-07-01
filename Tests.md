@@ -3,6 +3,8 @@ In order to understand the tests organization, you need to have a reminder of th
 
 [[/images/tests/simple_archi_for_tests.png]]
 
+[Link](https://raw.githubusercontent.com/wiki/CanalTP/navitia/images/tests/simple_archi_for_tests.png)
+
 ![](https://raw.githubusercontent.com/wiki/CanalTP/navitia/images/tests/simple_archi_for_tests.png)
 
 Navitia has a micro service oriented architecture (not "micro" everywhere yet, but we aim to). 
