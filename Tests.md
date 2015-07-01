@@ -3,7 +3,7 @@ In order to understand the tests organization, you need to have a reminder of th
 
 [[/images/tests/simple_archi_for_tests.png]]
 
-Navitia has a ~~micro~~ macro service oriented architecture. 
+Navitia has a micro service oriented architecture (not "micro" everywhere yet, but we aim to). 
 
 Each service is tested with unit test/whole service tests. 
 
