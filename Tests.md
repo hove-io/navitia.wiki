@@ -136,7 +136,7 @@ class TestOverlappingCoverage(AbstractTestFixture):  # -> all test fixtures must
 
 ## Ed
 **TODO**
-These tests are not available yet.
+These tests (ed2nav, osm2ed, fusio2ed on diagram) are not available yet.
 
 # Non regression tests (Artemis)
 At the very end of the test process are the non regression tests, [Artemis](https://github.com/CanalTP/artemis).
