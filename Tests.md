@@ -92,6 +92,7 @@ The general idea is that several krakens are poped with tests data-set. The krak
 The data-set are mainly created using both previously seen data-set builders.
 
 The Jörmungandr counter parts contains the tests mechanism and can be found in `source/jormungandr/tests`.
+Of course you will need all the Jörmungandr requirements installed.
 
 The tests are grouped by fixtures. Each fixture depends on some data-sets that match the build-in kraken's names.
 
