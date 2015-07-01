@@ -5,18 +5,19 @@ In order to understand the tests organization, you need to have a reminder of th
 
 Navitia has a micro service oriented architecture (not "micro" everywhere yet, but we aim to). 
 
-Each service is tested with unit test/whole service tests. 
-
-The integration between some services is tested by integration tests. 
-
-The whole system is tested by non regression tests (Artemis).
+* Each service is tested with unit test/whole service tests. 
+* The integration between some services is tested by integration tests. 
+* The whole system is tested by non regression tests (Artemis).
 
 ![](https://docs.google.com/drawings/d/1yYMPF8BIBwq2Gwnotr7dXTRAu1-sss6oUM7GUSHRYzY/pub?w=1176&h=709)
 
-When adding tests, it's really important to test as few functionality as possible (to avoid side-effects when adding feature).
-When unit tests are not enough, whole service tests are available. They test the output of a service with a given input. After those tests there are integration tests that test several services together.
+Unit tests should test really simple functionality to avoid side-effects when adding feature. We are looking carefully on that point when merging a new pull request.
+
+When using unit tests is not enough, whole service tests are available. They test the output of a service with a given input. 
+
+And after all these tests, integration tests check that several services can work together.
 The last layer of test is **Artemis**, our non regression tests.
-**Artemis** tests the whole **Navitia** architecture, starting from several data-sets and testing non regression on the API responses.
+**Artemis** tests the whole **Navitia** architecture, starting from several data-sets and testing non regression through the API.
 
 When running tests (`make test`), all the tests but **Artemis** are run. **Artemis** is in a separate repository and is run continuously on the navitia repository since it's duration is quite important.
 
@@ -56,7 +57,7 @@ b.vj("B")("stop4", "8:10"_t, "8:10"_t)("stop5", "8:15"_t, "8:30"_t)("stop6", "8:
 b.connection("stop5", "stop6", "2"_min);
 ```
 
-Please refer to `source/ed/build_helper.h` for all of the builder capabilities. Lot's of use examples can be found in `source/routing/tests/`
+Please refer to `source/ed/build_helper.h` for all of the builder capabilities. Lots of used examples can be found in `source/routing/tests/`
 
 ## Routing data-set builder
 The same kind of builder have been made to build street network routing graph. It can be found in `source/georef/tests/builder.h`. It has been made with the same parenthesis operator logic.
