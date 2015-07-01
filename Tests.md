@@ -1,7 +1,7 @@
 # Architecture overview
 In order to understand the tests organization, you need to have a reminder of the **Navitia** architecture.
 
-![[]](/images/tests/simple_archi_for_tests.png)
+![]([/images/tests/simple_archi_for_tests.png])
 
 Navitia has a m~~i~~acro service oriented architecture. 
 
