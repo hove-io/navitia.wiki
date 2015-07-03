@@ -4,7 +4,7 @@ There are 5 mains services:
 * "PTref" to easily explore public transport data
 * "route_schedules" or "stop_schedules" to print time tables 
 * "departures" or "arrival" in order not to miss your next bus
-* "disruptions" to expose the main perturbations or important messages
+* "traffic_reports" to expose the main perturbations or important messages
 
 And some sexy other things such as "isochrones".
 
