@@ -98,9 +98,9 @@ The tests are grouped by fixtures. Each fixture depends on some data-sets that m
 
 The krakens are poped once by feature and killed at the end of all the fixture tests.
 
-For one fixture several tests method can be added. The classic test method consist on one or more api call, followed by some assert on the api response. Some generic response structure checker are available in `source/jormungandr/tests/check_utils.py` (`is_valid_stop_area`, `is_valid_date`, ...).
+For one fixture several tests method can be added. The classic test method consist on one or more API call, followed by some asserts on the API response. Some generic response structure checkers are available in `source/jormungandr/tests/check_utils.py` (`is_valid_stop_area`, `is_valid_date`, ...).
 
-Note: remember that the tests need to be independents, no side effects in the tests!
+Note: remember that the tests need to be independent, no side effects in the tests!
 
 To understand the mechanisms, let's look at a test:
 
@@ -146,12 +146,12 @@ Note: Artemis is not free software yet because of some data-set licenses.
 
 Artemis check non regression on the whole navitia architecture. It starts from some data sets (Gtfs, Ntfs, OSM, POIs, ...) and check the stability of the API responses.
 
-Due to it's broad test responsibility, the Artemis test are quite long and quite difficult to analyze on error. You really want to add as many unit tests/integration tests as you can not to have too many failing Artemis tests!
+Due to it's broad test responsibility, the Artemis tests are quite long and quite difficult to analyse on error. You really want to add as many unit tests/integration tests as you can not to have too many failing Artemis tests!
 
 The architecture of Artemis is quite close to the Kraken/Jörmungandr integration tests with test fixture representing data-sets and test methods on those.
 
-At the setup of the test fixture the whole Navitia integration process is ran (osm2ed/fusio2ed/gtfs2ed/...) and a kraken poped with the data.
+At the setup of the test fixture the whole Navitia integration process is run (osm2ed/fusio2ed/gtfs2ed/...) and a kraken poped with the data.
 
-Each api call in a test function will be stored as json and compared to a reference. The comparison will be done only on a subset of the response field to limit the update of the tests references for minor api modifications.
+Each API call in a test function will be stored as json and compared to a reference. The comparison will be done only on a subset of the response field to limit the update of the tests references for minor API modifications.
 
-If the api call is different than the reference the test is marked as in error and a user has to analyze the differences. The user can then either correct the code if it is an error or update the reference if the new behavior is correct.
+If the API call is different than the reference the test is marked as in error and a user has to analyse the differences. The user can then either correct the code if it is an error or update the reference if the new behaviour is correct.
