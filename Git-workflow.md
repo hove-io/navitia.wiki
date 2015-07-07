@@ -44,9 +44,9 @@ The workflow is:
 
 You can add a new remote in your repository: `git remote add <remote_name> <remote_url>`
 
-eg: `git remove add canaltp https://github.com/CanalTP/navitia.git`
+eg: `git remote add canaltp https://github.com/CanalTP/navitia.git`
 
-your configuration file (.git/config) should contains:
+your configuration file (.git/config) should contain:
 ```
 [remote "origin"]
 url = git@github.com:bob/navitia.git
