@@ -2,8 +2,8 @@
 
 From [www.docker.com](https://www.docker.com/): Docker is an open platform for building, shipping and running distributed applications. It gives programmers, development teams and operations engineers the common toolbox they need to take advantage of the distributed and networked nature of modern applications. See also [docs.docker.com](https://docs.docker.com/). See [docs.docker.com/installation](https://docs.docker.com/installation/) for installation.
 
-The purpose of this project is to create and manage Docker images/containers for Navitia2.
-What we have in mind is to have Navitia2 progressively deployed in a more simple and robust
+The purpose of this project is to create and manage Docker images/containers for Navitia.
+What we have in mind is to have Navitia progressively deployed in a more simple and robust
 way, and on any kind of platform, offering:
 - Easy and fast deployment on a development platform,
 - Running of complete or partial test scenarios on a development platform or on any dedicated platform,
