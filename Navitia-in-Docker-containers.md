@@ -65,5 +65,5 @@ You can check existing Navitia images on docker hub, type `docker search navitia
 You can dowload and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`.
 
 ## Limitations
-The current version of this project only allows for one instance of navitia2 (simple or composed) to run
+The current version of this project only allows for one instance of navitia (simple or composed) to run
 on a machine (real or virtual). This comes from the fact that some resources external to docker containers (such as containers names, ports, volumes) would conflict if duplicated. Future development will allow to run multiple instances on a single machine, a use case that can be useful for Jenkins machines for example.
