@@ -1,5 +1,11 @@
 # Navitia in Docker containers
 
+## Start with the end: play with Navitia images
+You can check existing Navitia images on docker hub, type `docker search navitia`.
+
+You can dowload and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`.
+
+## Aim of the project
 From [www.docker.com](https://www.docker.com/): Docker is an open platform for building, shipping and running distributed applications. It gives programmers, development teams and operations engineers the common toolbox they need to take advantage of the distributed and networked nature of modern applications. See also [docs.docker.com](https://docs.docker.com/). See [docs.docker.com/installation](https://docs.docker.com/installation/) for installation.
 
 The purpose of this project is to create and manage Docker images/containers for Navitia.
@@ -58,11 +64,6 @@ Then, the resulting Docker image can be created via:
 `py.test -s -k test_deploy_simple --commit`
 
 A similar process is available for the composed platform, simply replace *test_deploy_simple* with *test_deploy_composed*.
-
-## Play with Navitia images
-You can check existing Navitia images on docker hub, type `docker search navitia`.
-
-You can dowload and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`.
 
 ## Limitations
 The current version of this project only allows for one instance of navitia (simple or composed) to run
