@@ -23,6 +23,8 @@ as replacing old images with new ones and restarting them.
 For this to be possible, all data must be kept in folder external to docker containers, accessed
 via folder bindings (known to docker as 'volumes'). This feature is still under active development.
 
+The project sources are there : https://github.com/CanalTP/docker_navitia
+
 ## Description
 Navitia in docker containers can follow different configurations (named platforms in docker_navitia source).
 There are currently 2 configurations of docker images:
