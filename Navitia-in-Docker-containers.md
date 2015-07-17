@@ -68,7 +68,7 @@ Then, the resulting Docker image can be created via:
 A similar process is available for the composed platform, simply replace *test_deploy_simple* with *test_deploy_composed*.
 
 ## Running from an image
-Once an Navitia image has been commited or pulled, you can run it. The detailed command must define at least the data volume mapping:
+Once a Navitia image has been commited or pulled, you can run it. The detailed command must define at least the data volume mapping:
 `docker run -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`
 
 ## Limitations
