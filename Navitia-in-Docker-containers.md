@@ -3,7 +3,7 @@
 ## Start with the end: play with Navitia images
 You can check existing Navitia images on docker hub, type `docker search navitia`.
 
-You can dowload and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`.
+You can download and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`. See below for details on running a navitia image.
 
 ## Aim of the project
 From [www.docker.com](https://www.docker.com/): Docker is an open platform for building, shipping and running distributed applications. It gives programmers, development teams and operations engineers the common toolbox they need to take advantage of the distributed and networked nature of modern applications. See also [docs.docker.com](https://docs.docker.com/). See [docs.docker.com/installation](https://docs.docker.com/installation/) for installation.
@@ -35,7 +35,7 @@ There are currently 2 configurations of docker images:
 
 The build process is different in each case:
 
-For the simple case, we start from a target distribution image (e.g. Debian8), build an new image via a Dockerfile that declares ports and volumes, installs standard packages and configure them, then starts the services controller (currently supervisord) ; then start the fabric global deployment task on it. This results in a container with services and Navitia installed, configured and running. The final step is to stop this container and commit it, resulting in a new Docker image that can be deployed and run instantly anywhere.
+For the simple case, we start from a target distribution image (e.g. Debian8), build a new image via a Dockerfile that declares ports and volumes, installs standard packages and configure them, then starts the services controller (currently supervisord) ; then start the fabric global deployment task on it. This results in a container with services and Navitia installed, configured and running. The final step is to stop this container and commit it, resulting in a new Docker image that can be deployed and run instantly anywhere.
 
 For the composed case, the process is similar, except that the Docker process (build, create, start, ...) is supported by docker-compose, via the generation of a docker-compose.yml file.
   
@@ -60,13 +60,17 @@ To build and test a simple container, cd to docker_navitia, then run:
 `py.test -s -k test_deploy_simple`
 
 Once built, it can be simply restarted and tested via:
-`py.test -s -k test_deploy_simple --nobuild`
+`py.test -s -k test_deploy_simple --nocreate`
 
 Then, the resulting Docker image can be created via:
 `py.test -s -k test_deploy_simple --commit`
 
 A similar process is available for the composed platform, simply replace *test_deploy_simple* with *test_deploy_composed*.
 
+## Running from an image
+Once an Navitia image has been commited or pulled, you can run it. The detailed command must define at least the data volume mapping:
+`docker run -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`
+
 ## Limitations
-The current version of this project only allows for one instance of navitia (simple or composed) to run
+The current version of this project only allows for one instance of Navitia (simple or composed) to run
 on a machine (real or virtual). This comes from the fact that some resources external to docker containers (such as containers names, ports, volumes) would conflict if duplicated. Future development will allow to run multiple instances on a single machine, a use case that can be useful for Jenkins machines for example.
