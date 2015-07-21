@@ -70,9 +70,9 @@ A similar process is available for the composed platform, simply replace *test_d
 ## Running from an image
 Check existing Navitia images on Docker Hub: `docker search navitia`.
 
-Pull an image from Docker Hub: `dicker pull navitia/debian8_simple`.
+Pull an image from Docker Hub: `docker pull navitia/debian8_simple`.
 
-Once a Navitia image has been committed or pulled, you can run it, but first create a data instance directory: `mkdir -m 777 -p {host data directory}/default`.
+Once a Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`.
 Then run docker image: `docker run -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
 
 ## Step inside for debug
