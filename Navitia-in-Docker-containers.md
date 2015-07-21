@@ -3,7 +3,7 @@
 ## Start with the end: play with Navitia images
 You can check existing Navitia images on docker hub, type `docker search navitia`.
 
-You can download and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`. See below for details on running a navitia image.
+You can download and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`. See section "running from an image" below for details on running a navitia image.
 
 ## Aim of the project
 From [www.docker.com](https://www.docker.com/): Docker is an open platform for building, shipping and running distributed applications. It gives programmers, development teams and operations engineers the common toolbox they need to take advantage of the distributed and networked nature of modern applications. See also [docs.docker.com](https://docs.docker.com/). See [docs.docker.com/installation](https://docs.docker.com/installation/) for installation.
@@ -68,7 +68,13 @@ Then, the resulting Docker image can be created via:
 A similar process is available for the composed platform, simply replace *test_deploy_simple* with *test_deploy_composed*.
 
 ## Running from an image
-Once a Navitia image has been commited or pulled, you can run it. The detailed command must define at least the data volume mapping:
+Check existing Navitia images on Docker Hub: `docker search navitia`.
+
+Pull an image from Docker Hub: `dicker pull navitia/debian8_simple`.
+
+Once a Navitia image has been committed or pulled, you can run it.
+
+The detailed command must define at least the data volume mapping:
 `docker run -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`
 
 ## Limitations
