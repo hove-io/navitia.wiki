@@ -77,7 +77,7 @@ Then run docker image: `docker run -p 8080:80 -v {host data directory}:/srv/ed/d
 
 ## Step inside for debug
 You can ssh to a running container, you need first to get it's IP: `docker inspect --format '{{ .NetworkSettings.IPAddress }}' navitia_simple`.
-Then run ssh client: `ssh navitia@172.17.xx.xx`.
+Then run ssh client: `ssh navitia@172.17.xx.xx`. Password is equal to username.
 
 ## Limitations
 The current version of this project only allows for one instance of Navitia (simple or composed) to run
