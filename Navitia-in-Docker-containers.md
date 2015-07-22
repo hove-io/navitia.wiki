@@ -67,7 +67,7 @@ Then, the resulting Docker image can be created via:
 
 A similar process is available for the composed platform, simply replace *test_deploy_simple* with *test_deploy_composed*.
 
-## Running from an image
+## Running an image
 Check existing Navitia images on Docker Hub: `docker search navitia`.
 
 Pull an image from Docker Hub: `docker pull navitia/debian8_simple`.
@@ -75,7 +75,7 @@ Pull an image from Docker Hub: `docker pull navitia/debian8_simple`.
 Once a Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`.
 Then run docker image: `docker run -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
 
-## Step inside for debug
+## Stepping inside
 You can ssh to a running container, you need first to get it's IP: `docker inspect --format '{{ .NetworkSettings.IPAddress }}' navitia_simple`.
 Then run ssh client: `ssh navitia@172.17.xx.xx`. Password is equal to username.
 
