@@ -72,13 +72,18 @@ Check existing Navitia images on Docker Hub: `docker search navitia`.
 
 Pull an image from Docker Hub: `docker pull navitia/debian8_simple`.
 
-Once a Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`.
+Once a Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`. This directory will contain a single instance named 'default':
+` cd {host data directory} && mkdir -m 777 default`.
 
 Then run docker image: `docker run -d -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
+
+After Navitia image has been launched, you can test it: Drop a data.zip file inside the 'default' directory
+and wath it being replaced by a data.nav.lz4 file.
 
 ## Stepping inside
 You can ssh to a running container, you need first to get it's IP: `docker inspect --format '{{ .NetworkSettings.IPAddress }}' navitia_simple`.
 Then run ssh client: `ssh navitia@172.17.xx.xx`. Password is equal to username.
+
 Another way to step inside a running image is the 'exec' docker command:
 `docker exec -it navitia_simple /bin/bash`.
 You can also use the 'exec' docker command to run anything useful on your running image:
