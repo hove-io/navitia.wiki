@@ -73,11 +73,15 @@ Check existing Navitia images on Docker Hub: `docker search navitia`.
 Pull an image from Docker Hub: `docker pull navitia/debian8_simple`.
 
 Once a Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`.
-Then run docker image: `docker run -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
+Then run docker image: `docker run -d -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
 
 ## Stepping inside
 You can ssh to a running container, you need first to get it's IP: `docker inspect --format '{{ .NetworkSettings.IPAddress }}' navitia_simple`.
 Then run ssh client: `ssh navitia@172.17.xx.xx`. Password is equal to username.
+Another way to step inside a running image is the 'exec' docker command:
+`docker exec -it navitia_simple /bin/bash`.
+You can also use the 'exec' docker command to run anything useful on your running image:
+e.g. `docker exec -it navitia_simple tail -f /var/log/tyr/tyr.log`
 
 ## Limitations
 The current version of this project only allows for one instance of Navitia (simple or composed) to run
