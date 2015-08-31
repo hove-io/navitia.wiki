@@ -73,6 +73,7 @@ Check existing Navitia images on Docker Hub: `docker search navitia`.
 Pull an image from Docker Hub: `docker pull navitia/debian8_simple`.
 
 Once a Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`.
+
 Then run docker image: `docker run -d -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
 
 ## Stepping inside
