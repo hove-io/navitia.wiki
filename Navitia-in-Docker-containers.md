@@ -66,7 +66,7 @@ To build and test a simple container, cd to docker_navitia, then run:
 
 `py.test -s -k test_deploy_simple --fabric` to apply the fabric deployment process on the container,
 
-`py.test -s -k test_deploy_simple --commit` to commit the container as a new image,
+`py.test -s -k test_deploy_simple --commit` to commit the container as a new image.
 
 ## Running an image
 Check existing Navitia images on Docker Hub: `docker search navitia`.
