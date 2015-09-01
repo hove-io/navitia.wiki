@@ -3,7 +3,7 @@
 ## Start with the end: play with Navitia images
 To check existing Navitia images on docker hub, type `docker search navitia`.
 
-To run your Navitia image locally, see section "running an image" below for details on running a navitia image.
+for details on how to run your Navitia image locally, see section [Running an image](https://github.com/CanalTP/navitia/wiki/Navitia-in-Docker-containers#running-an-image).
 
 ## Aim of the project
 From [www.docker.com](https://www.docker.com/): Docker is an open platform for building, shipping and running distributed applications. It gives programmers, development teams and operations engineers the common toolbox they need to take advantage of the distributed and networked nature of modern applications. See also [docs.docker.com](https://docs.docker.com/). See [docs.docker.com/installation](https://docs.docker.com/installation/) for installation.
