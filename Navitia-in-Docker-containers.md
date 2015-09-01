@@ -3,7 +3,7 @@
 ## Start with the end: play with Navitia images
 To check existing Navitia images on docker hub, type `docker search navitia`.
 
-for details on how to run your Navitia image locally, see section [Running an image](https://github.com/CanalTP/navitia/wiki/Navitia-in-Docker-containers#running-an-image).
+For details on how to run your Navitia image locally, see section [Running an image](https://github.com/CanalTP/navitia/wiki/Navitia-in-Docker-containers#running-an-image).
 
 ## Aim of the project
 From [www.docker.com](https://www.docker.com/): Docker is an open platform for building, shipping and running distributed applications. It gives programmers, development teams and operations engineers the common toolbox they need to take advantage of the distributed and networked nature of modern applications. See also [docs.docker.com](https://docs.docker.com/). See [docs.docker.com/installation](https://docs.docker.com/installation/) for installation.
@@ -79,7 +79,7 @@ Once the Navitia image has been committed or pulled, you can run it, but first c
 
 Then run docker image: `docker run -d -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
 
-After Navitia image has been launched, you can test it: Drop a data.zip file inside the 'default' directory, the `chmod a+w default/data.zip` and watch it being replaced by a data.nav.lz4 file.
+After Navitia image has been launched, you can test it: Drop a zipped gtfs file inside the 'default' directory, then `chmod a+w default/data.zip` and watch it being replaced by a binarized data.nav.lz4 file.
 
 ## Stepping inside
 You can ssh to a running container, you need first to get it's IP: `docker inspect --format '{{ .NetworkSettings.IPAddress }}' navitia_simple`.
@@ -97,9 +97,9 @@ To see Navitia's log, just tail, cat or whatever the log file:
 
 Note:
 
-The log of the data import process are located either in /var/log/tyr/tyr.log or /var/log/tyr/default.log
-The log of the API can be found in /var/log/jormungandr/jormungandr.log
-The log of the core engines can be found in /var/log/kraken/default.log
+The log of the data import process are located either in /var/log/tyr/tyr.log or /var/log/tyr/default.log,
+the log of the API can be found in /var/log/jormungandr/jormungandr.log,
+the log of the core engines can be found in /var/log/kraken/default.log.
 
 ## Limitations
 The current version of this project only allows for one instance of Navitia (simple or composed) to run
