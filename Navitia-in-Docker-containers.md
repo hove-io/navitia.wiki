@@ -55,24 +55,26 @@ For example, a container for the simple platform will bear name navitia_simple.
 An image for the component kraken on the composed platform will have name navitia_composed_kraken. For future developments (see Limitations below), an additional instance field (with incremented integer values starting from 1) will be added.
 
 ## Building images
+### Build the simple image
+The simple image is a standalone image with all Navitia components ready to run a single region instance, 'default'.
 We currently use pytest as a launcher, as the process of building images and testing them is identical.
 To build and test a simple container, cd to docker_navitia, then run:
-`py.test -s -k test_deploy_simple`
 
-Once built, it can be simply restarted and tested via:
-`py.test -s -k test_deploy_simple --nocreate`
+`py.test -s -k test_deploy_simple --build` to build the image from official Debian8 with Dockerfile, then,
 
-Then, the resulting Docker image can be created via:
-`py.test -s -k test_deploy_simple --commit`
+`py.test -s -k test_deploy_simple --create` to create the container from the new image, then,
 
-A similar process is available for the composed platform, simply replace *test_deploy_simple* with *test_deploy_composed*.
+`py.test -s -k test_deploy_simple --fabric` to apply the fabric deployment process on the container,
+
+`py.test -s -k test_deploy_simple --commit` to commit the container as a new image,
 
 ## Running an image
 Check existing Navitia images on Docker Hub: `docker search navitia`.
 
-Pull an image from Docker Hub: `docker pull navitia/debian8_simple`.
+### Run the simple image
+Pull the image from Docker Hub: `docker pull navitia/debian8_simple` if you don't have one already.
 
-Once a Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`. This directory will contain a single instance named 'default':
+Once the Navitia image has been committed or pulled, you can run it, but first create the data directory: `mkdir -m 777 -p {host data directory}`. This directory will contain a single instance named 'default':
 ` cd {host data directory} && mkdir -m 777 default`.
 
 Then run docker image: `docker run -d -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
