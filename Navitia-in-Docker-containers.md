@@ -90,6 +90,17 @@ Another way to step inside a running image is the 'exec' docker command:
 You can also use the 'exec' docker command to run anything useful on your running image:
 e.g. `docker exec -it navitia_simple tail -f /var/log/tyr/tyr.log`
 
+### Logs
+To see Navitia's log, just tail, cat or whatever the log file:
+
+`docker exec -it navitia tail -f /var/log/tyr/tyr.log`
+
+Note:
+
+The log of the data import process are located either in /var/log/tyr/tyr.log or /var/log/tyr/default.log
+The log of the API can be found in /var/log/jormungandr/jormungandr.log
+The log of the core engines can be found in /var/log/kraken/default.log
+
 ## Limitations
 The current version of this project only allows for one instance of Navitia (simple or composed) to run
 on a machine (real or virtual). This comes from the fact that some resources external to docker containers (such as containers names, ports, volumes) would conflict if duplicated. Future development will allow to run multiple instances on a single machine, a use case that can be useful for Jenkins machines for example.
