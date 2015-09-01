@@ -1,9 +1,9 @@
 # Navitia in Docker containers
 
 ## Start with the end: play with Navitia images
-You can check existing Navitia images on docker hub, type `docker search navitia`.
+To check existing Navitia images on docker hub, type `docker search navitia`.
 
-You can download and run a docker image: `docker pull navitia/debian8_simple` then `docker run navitia/debian8_simple`. See section "running from an image" below for details on running a navitia image.
+To run your Navitia image locally, see section "running an image" below for details on running a navitia image.
 
 ## Aim of the project
 From [www.docker.com](https://www.docker.com/): Docker is an open platform for building, shipping and running distributed applications. It gives programmers, development teams and operations engineers the common toolbox they need to take advantage of the distributed and networked nature of modern applications. See also [docs.docker.com](https://docs.docker.com/). See [docs.docker.com/installation](https://docs.docker.com/installation/) for installation.
