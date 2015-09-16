@@ -79,7 +79,7 @@ Once the Navitia image has been committed or pulled, you can run it, but first c
 
 Then run docker image: `docker run -d -p 8080:80 -v {host data directory}:/srv/ed/data --name navitia_simple navitia/debian8_simple`.
 
-After Navitia image has been launched, you can test it: Drop a zipped gtfs file inside the 'default' directory, then `chmod a+w default/data.zip` and watch it being replaced by a binarized data.nav.lz4 file.
+After Navitia image has been launched, you can test it: Drop a zipped gtfs file inside the 'default' directory, then `chmod 777 default/data.zip` and watch it being replaced by a binarized data.nav.lz4 file.
 
 ## Stepping inside
 You can ssh to a running container, you need first to get it's IP: `docker inspect --format '{{ .NetworkSettings.IPAddress }}' navitia_simple`.
