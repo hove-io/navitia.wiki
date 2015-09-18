@@ -1,4 +1,4 @@
-Navitia: travel information since 1998 !
+Navitia: traveler information since 1998 !
 
 Yep, but in 1998, there were no REST web-services. So when we made Obiti (navitia's grandfather) we designed it like a service which could provide HTML response. Straight. Without css (didn't know what it was). And of course, without js. In fact, it has been designed by a self-made-student, a musichanical engineer and a foody biologist. Written in Pascal, the only technology provided during French studies in the 1990's ;-)
 
