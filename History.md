@@ -10,7 +10,7 @@ Well, public transport data around Paris are big. With 1500 bus lines, trains an
 
 And in 2004, we released NAViTiA 1 (note the ugly camel case, proud of it in 2004, less in 2014) with a great algorithm, based on stop_times only. And a XML web-service, with a 187 pages documentation only to learn how to request a journey... Not really devX.
 
-Then came open data, then came c++11, then came Hateoas, then came some great developpers at Canal TP and then came the consciousness that traveler information is really helpful and expected. 
+Then came open data, then came c++11, then came Hateoas, then came some great developpers at Kisio Digital and then came the consciousness that traveler information is really helpful and expected. 
 
 So, 3 years ago, from a blank page, the upgraded developper's team started to put some really great ideas to write this current project, in order to open it. Thus you can now take it and make it better.
 
