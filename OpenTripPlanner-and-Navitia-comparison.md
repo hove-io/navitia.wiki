@@ -111,6 +111,6 @@ Navitia uses Raptor algorithm. It has been deeply adapted to manage specific con
 * Optimizations of pick up/drop off stop when multiple choice via a dedicated "Raptor reader" algorithm
 
 # Annexes
-## workshop source:
+## workshop source
 https://framacalc.org/OTP_Navitia_comparison
 https://framacalc.org/Itinerary_feature
