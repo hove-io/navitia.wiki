@@ -15,6 +15,7 @@ As of 2015, OTP now powers the New York State department of transportation's tra
 
 Navitia is an open-source web-service which act as a framework to build front end applications with traveler informations:
 * multi-modal journeys computation
+* multi-kraken capability (a kraken=a geographical regions as district, country...)
 * explore public transport data like spider maps
 * proximity search for map information
 * line schedules
@@ -86,17 +87,27 @@ Extended format very similar to GTFS, but it has become incompatible. Some chang
 ### Real Time
 OTP: Description in spreadsheet is for Dijkstra point to point. In Transport Analyst for scenario comparison, we have non-destructive stateless RAPTOR table patching. Network modifications are sent along with an individual request and applied temporarily only for the duration of the request.
 
-Navitia vs. OTP: closures and delays are currently slower to apply in Navitia because both use copy-on-write snapshots, but Navitia makes a full deep copy where OTP uses hierarchical targeted copying, relying on reuse of references and garbage collection.
+Navitia: closures and delays are currently slower to apply in Navitia because both use copy-on-write snapshots, but Navitia makes a full deep copy where OTP uses hierarchical targeted copying, relying on reuse of references and garbage collection.
 
 ## Web-service
 
 Navitia exposes a Hateoas API for every service. Every service response contains links to other services. For example, it is possible to request directly every line schedule from an itinerary roadmap.
-The end point is able to manage a multiple-region system.
+The end point is able to manage a multiple-region system in order to make a coherent worldwide API.
+The coverage
 
 ## Geocoding
 
+Navitia: from text to coordinate, the system manages spelling mistakes, typing error, melting word... in order to find a navitia id and coordinates between addresses, POIs,  districts, public transport objects...
+From coordinate to text, the system uses its multi-coverage capability to find the id within every Kraken it manages.
 
 ## Journeys
+
+Navitia: the algorithm is written in order to find many multi-modal alternatives when possible. So it has replace the standard question "give me ASAP itinerary" by "give me every pertinent itinerary". The marketing baseline is Responsive Locomotion, so that's how we have made a responsive json :)
+When there is multiple geographical region, Navitia is able to choose the right coverage, even with the simpliest coordinate to coordinate request.
+Navitia uses Raptor algorithm. It has been deeply adapted to manage specific context:
+* On Demand Transport   
+* Political restriction rules
+* Optimizations of pick up/drop off stop when multiple choice via a dedicated "Raptor reader" algorithm
 
 ### street network
 
@@ -104,13 +115,15 @@ OTP wheelchair mode:
 * maximal slope
 * forbidden tad
 
+Navitia: right now, the algorithm does the job, restricted on a coverage. But we will work on a new dedicated module in order to be multi-coverage.
+
 ### PT network
-Navitia uses Raptor algorithm. It has been deeply adapted to manage specific context:
-* On Demand Transport   
-* Political restriction rules
-* Optimizations of pick up/drop off stop when multiple choice via a dedicated "Raptor reader" algorithm
+
+Navitia: hateoas interface is designed to provide every kind of public transport object and services in a simple way. It allows api users to use Navitia as a framework to make their own web site experience, without instancing any database. Read https://github.com/CanalTP/navitia/blob/dev/documentation/navitia.io/source/integration.rst#public-transportation-objects-exploration-networks-or-lines-or-routes for more explanation.
 
 # Annexes
 ## workshop source
+
 https://framacalc.org/OTP_Navitia_comparison
+
 https://framacalc.org/Itinerary_feature
