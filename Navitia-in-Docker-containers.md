@@ -93,7 +93,7 @@ e.g. `docker exec -it navitia_simple tail -f /var/log/tyr/tyr.log`
 ### Logs
 To see Navitia's log, just tail, cat or whatever the log file:
 
-`docker exec -it navitia tail -f /var/log/tyr/tyr.log`
+`docker exec -it navitia_simple tail -f /var/log/tyr/tyr.log`
 
 Note:
 
