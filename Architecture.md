@@ -1,6 +1,6 @@
 # Tada!
 
-![navitia's architecture](https://docs.google.com/drawings/d/197ZGh8VZ7n9d3IMTtLVP25fJ6gOnhujI8vp3izuBzO0/pub?w=1394&h=710)
+![navitia's architecture](https://github.com/CanalTP/navitia/blob/dev/documentation/diagrams/Navitia_full_architecture.png)
 
 # Overview
 Navitia is made up of 6 main modules:
