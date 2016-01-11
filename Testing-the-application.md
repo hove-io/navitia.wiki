@@ -136,8 +136,13 @@ class TestOverlappingCoverage(AbstractTestFixture):  # -> all test fixtures must
 ```
 
 ## Ed
-**TODO**
-These tests (ed2nav, osm2ed, fusio2ed on diagram) are not available yet.
+The data integration (the ED part) cannot be tested without a database. We thus use docker to provide a temporary database.
+
+The Ed integration tests can be run with a custom cmake target (we currently don't want to make the use of docker mandatory):
+`make docker_test`
+
+This will read different data sets, load them into the ED database, export them with `ed2nav`.
+Some tests are then done on the exported file.
 
 # Non regression tests (Artemis)
 At the very end of the test process are the non regression tests, [Artemis](https://github.com/CanalTP/artemis).
