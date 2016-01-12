@@ -3,8 +3,6 @@ In order to understand the tests organization, you need to have a reminder of th
 
 ![](https://raw.githubusercontent.com/CanalTP/navitia/dev/documentation/diagrams/Navitia_full_architecture.png)
 
-![](https://docs.google.com/drawings/d/1KxIJaQW4obYNUXXAL0gaJOKY2Tk7p7ovsou5yZswh1k/pub?w=844&h=667)
-
 Navitia has a micro service oriented architecture (not "micro" everywhere yet, but we aim to). 
 
 * Each service is tested with unit test/whole service tests. 
