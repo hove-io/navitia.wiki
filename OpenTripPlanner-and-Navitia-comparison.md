@@ -1,6 +1,6 @@
 # Presentations
 
-## OTP
+## Open trip Planner
 OpenTripPlanner (OTP) is an open source multi-modal trip planner, which runs on Linux, Mac, Windows, or potentially any platform with a Java virtual machine. OTP is released under the LGPL license.The code is under active development with a variety of deployments around the world, and we are working toward a 1.0 release in the coming year.
 
 ### History
@@ -28,11 +28,11 @@ Navitia is released under the AGPL license.
 ### History
 Navitia as currently disposable, is the re-writing of the 2003 system. It has been written to provide unitary transport information services to web sites. 
 The system was written to manage Ile de France data ( http://www.vianavigo.com ), SNCF data, big city data (www.tcl.fr) and to feed different media: standard web-site, specific web-site, station screens, paper line schedules... 
-Open-sourcing the system has been decided in 2013 while starting the development of the re-writing of the system. 
+Open-sourcing the system has been decided in 2013 while starting the development of Navitia re-coding. You can find more useless history information here https://github.com/CanalTP/navitia/wiki/History :)
 
 Kisio assumes the head of navitia roadmap, following these tenets :
 
-* adapted source code (with documentation and adapted comments only when necessary :) )
+* adapted source code (with documentation and adapted comments "only when necessary")
 * modular architecture (autocomplete module, PT module, street network module...)
 * code commit management using the pull-request github system
 * dedicated continuous integration platform
@@ -41,14 +41,14 @@ Kisio assumes the head of navitia roadmap, following these tenets :
 
 # Difference: how make the good choice
 
-Overall, OTP will shine in data analysis and making analysis maps, and Navitia will star when you need a framework to make passenger information.
+Overall, OTP will shine in data analysis and making analysis maps, and Navitia will star when you need a framework to make every kind of passenger information system (app or web-site...).
 
 ## Why choosing OTP
 OTP is designed to manage mass informations with computing complex request like isochrones, range itinerary, etc. 
 It is really useful to build new analysis tools around people travels.
 
 ### Source of variation in Journeys
-Several methods used. We use "trip Banning" in point to point searches, and a home made algorithm in Modeify to retain suboptimal but interesting routes.
+Several methods used. OTP use "trip Banning" in point to point searches, and a home made algorithm in Modeify to retain suboptimal but interesting routes.
 
 ### Technical architecture
 The system is really simple to run and configure on a personal computer. 
@@ -93,7 +93,6 @@ Navitia: closures and delays are currently slower to apply in Navitia because bo
 
 Navitia exposes a Hateoas API for every service. Every service response contains links to other services. For example, it is possible to request directly every line schedule from an itinerary roadmap.
 The end point is able to manage a multiple-region system in order to make a coherent worldwide API.
-The coverage
 
 ## Geocoding
 
