@@ -29,8 +29,8 @@ Jörmungandr also makes messages to store statistical data.
 Kraken is the intelligent service :-). It plans journeys, finds times, processes isochron... One Kraken instance handles a specific region. Jormungandr can manage many Kraken, each one stands for a region. 
 So: Jormungandr can be load-balanced, Kraken can be load-balanced, and Jormungandr can manage many distinct regional Kraken. Huh ?
 
-# RabbitMQ
-We like to call the navitia instance of [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq) [Brokk](http://en.wikipedia.org/wiki/Brokk). It assumes most of the exchanges between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purposes.
+# [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq)
+We like to call the navitia instance of rabbitMQ ["Brokk"](http://en.wikipedia.org/wiki/Brokk). It assumes most of the exchanges between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purposes.
 
 There is only one shared exchange for every Kraken instance. The topic defines every targeted instance.
 
