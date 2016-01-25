@@ -10,7 +10,7 @@ Navitia is made up of 6 main modules:
 * Tÿr is the back-office boss
 * Brokk, the postapp, is able to take and deliver all messages between all components
 * Ed is the postgres database
-* Sindri can record real time perturbations in Ed
+* Kirin can record real time perturbations in Ed
 
 The reserve team, shown on the previous diagram, is made up of:
 * OSM2Ed which can fill Ed with some nodes and ways form OpenStreetMap database (take extracts from [openstreetmap extract form geofabrik](http://download.geofabrik.de/) for example)
@@ -43,8 +43,8 @@ Every message sent must be associated with a specific topic (routing_key):
 * For real-time, the format is as follow: "realtime.contributor"
 * For intra-instance communication, the format is as follows "instance_name.type.etc". For example, Tÿr sends a reload message to Kraken with the following key: "instance_name.task.reload"
 
-# [Sindri](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
-Sindri receives real-time events via Brokk in order to record them from the exchange to Ed database. It thereby manages real-time fail-over. 
+# [Kirin](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
+Kirin receives real-time events via Brokk in order to record them from the exchange to Ed database. It thereby manages real-time fail-over. 
 It only SQL-persists real-time event (from the exchange to Ed): every Kraken instance is feeding straight by Brokk (well, actually not now, but in a few weeks :) )
 
 Related connectors (like the next-to-come Chaos) have to transform specific formats into the Navitia diagram model and to publish results on Brokk.
