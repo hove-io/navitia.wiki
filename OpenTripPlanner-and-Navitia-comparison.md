@@ -79,40 +79,41 @@ Navitia uses an extended transit data format that is very similar to GTFS, but h
 * Geometries (alignments) are provided for lines and routes, not only trips as in GTFS.
 
 ### Integration of real-time data
-OTP: Description in spreadsheet is for Dijkstra point to point. In Transport Analyst for scenario comparison, we have non-destructive stateless RAPTOR table patching. Network modifications are sent along with an individual request and applied temporarily only for the duration of the request.
 
-Navitia: closures and delays are currently slower to apply in Navitia because both use copy-on-write snapshots, but Navitia makes a full deep copy where OTP uses hierarchical targeted copying, relying on reuse of references and garbage collection.
+OTP is able to receive GTFS-RT real-time delays, cancellations etc. as a continuous stream. They are immediately visible in routing results. Somewhat related: for network analysis scenarios, we have a system for stateless non-destructive patching of the RAPTOR timetables. Network modifications are sent along with an individual request and applied temporarily only for the duration of the request.
 
-## Web-service
+In Navitia, delays and cancellations are currently somewhat slow to apply because they are both implemented using copy-on-write snapshots. Navitia makes a full deep copy where OTP uses hierarchical targeted copying, relying on reuse of references and garbage collection.
 
-Navitia exposes a Hateoas API for every service. Every service response contains links to other services. For example, it is possible to request directly every line schedule from an itinerary roadmap.
-The end point is able to manage a multiple-region system in order to make a coherent worldwide API.
+## Web services
+
+Navitia exposes a HATEOAS API for all of its services. Every response contains links to other services. For example, it is possible to request a schedule for every transit line referenced in a Navitia itinerary, using an embedded link. The endpoint is able to manage multiple regions, creating a coherent worldwide API.
 
 ## Geocoding
 
-Navitia: from text to coordinate, the system manages spelling mistakes, typing error, melting word... in order to find a navitia id and coordinates between addresses, POIs,  districts, public transport objects...
-From coordinate to text, the system uses its multi-coverage capability to find the id within every Kraken it manages.
+When converting text to coordinates, Navitia manages spelling mistakes, typing errors, missing words etc. It finds a Navitia object id and coordinates based on addresses, POIs, city districts, or public transport objects. 
+
+When converting coordinates to text, the system uses its multi-coverage capability to find the id within every Kraken (regional calculation engine) it manages.
 
 ## Journeys
 
-Navitia: the algorithm is written in order to find many multi-modal alternatives when possible. So it has replace the standard question "give me ASAP itinerary" by "give me every pertinent itinerary". The marketing baseline is Responsive Locomotion, so that's how we have made a responsive json :)
-When there is multiple geographical region, Navitia is able to choose the right coverage, even with the simpliest coordinate to coordinate request.
-Navitia uses Raptor algorithm. It has been deeply adapted to manage specific context:
-* On Demand Transport   
-* Political restriction rules
-* Optimizations of pick up/drop off stop when multiple choice via a dedicated "Raptor reader" algorithm
+Navitia's algorithm is designed to find many multi-modal alternatives when possible. It has replaced the standard question "how do I arrive ASAP" with "give me every relevant itinerary". The marketing tagline is "Responsive Locomotion", and this is how we have made responsive JSON :) When there are multiple geographical regions, Navitia is able to choose the right region even for the simplest coordinate-to-coordinate requests.
 
-### street network
+Navitia uses the RAPTOR algorithm. It has been greatly adapted to manage local circumstances such as:
+* On-demand Transport 
+* Political restrictions and rules about using national lines for local service
+* Optimization of pick up/drop off stops when multiple choices are available via a dedicated "RAPTOR reader" algorithm
 
-OTP wheelchair mode:
-* maximal slope
-* forbidden tad
+### The street network
 
-Navitia: right now, the algorithm does the job, restricted on a coverage. But we will work on a new dedicated module in order to be multi-coverage.
+OTP wheelchair mode adjusts trips based on:
+* A maximum acceptable slope
+* OSM ways marked as inaccessible to wheelchairs
 
-### PT network
+The Navitia algorithm handles wheelchair itineraries within a particular coverage. We will work on a new dedicated module in order to be multi-coverage.
 
-Navitia: hateoas interface is designed to provide every kind of public transport object and services in a simple way. It allows api users to use Navitia as a framework to make their own web site experience, without instancing any database. Read https://github.com/CanalTP/navitia/blob/dev/documentation/navitia.io/source/integration.rst#public-transportation-objects-exploration-networks-or-lines-or-routes for more explanation.
+### The public transport network
+
+Navitia's HATEOAS interface is designed to provide information on every kind of public transport object and offer all its service in a simple way. It allows API users to build their own web site experience upon the hosted Navitia service without setting up any additional local databases. Read https://github.com/CanalTP/navitia/blob/dev/documentation/navitia.io/source/integration.rst#public-transportation-objects-exploration-networks-or-lines-or-routes for more explanation.
 
 # Appendices
 ## Original Workshop Documents
