@@ -1,6 +1,6 @@
-# Presentations
+# Presentation of the two products
 
-## Open trip Planner
+## OpenTripPlanner
 OpenTripPlanner (OTP) is an open source multi-modal trip planner, which runs on Linux, Mac, Windows, or potentially any platform with a Java virtual machine. OTP is released under the LGPL license.The code is under active development with a variety of deployments around the world, and we are working toward a 1.0 release in the coming year.
 
 ### History
@@ -13,78 +13,72 @@ As of 2015, OTP now powers the New York State department of transportation's tra
 
 ## Navitia
 
-Navitia is an open-source web-service which act as a framework to build front end applications with traveler informations:
-* multi-modal journeys computation
-* multi-kraken capability (a kraken=a geographical regions as district, country...)
-* explore public transport data like spider maps
-* proximity search for map information
-* line schedules
-* next departures or arrival
+Navitia is an open source web service which acts as a framework on which front end traveler information applications can be built. Its provides:
+* Multi-modal journey planning
+* Support for multiple regions, districts, or countries (using multiple Kraken components)
+* Ways to explore public transport data including spider maps
+* Proximity search for map information
+* Timetables/schedules for transit lines
+* Upcoming departures and arrivals at a given stop
 
-The "all in the box" open service API can be found at http://api.navitia.io/ with open data informations.
+The Navitia API is provided as a hosted open service at http://api.navitia.io/ and is pre-loaded with open data from several regions.
 
 Navitia is released under the AGPL license.
 
 ### History
-Navitia as currently disposable, is the re-writing of the 2003 system. It has been written to provide unitary transport information services to web sites. 
-The system was written to manage Ile de France data ( http://www.vianavigo.com ), SNCF data, big city data (www.tcl.fr) and to feed different media: standard web-site, specific web-site, station screens, paper line schedules... 
-Open-sourcing the system has been decided in 2013 while starting the development of Navitia re-coding. You can find more useless history information here https://github.com/CanalTP/navitia/wiki/History :)
 
-Kisio assumes the head of navitia roadmap, following these tenets :
+Navitia as currently disposable, is the re-writing of the 2003 system. It has been written to provide unitary transport information services to web sites. 
+The system was written to manage data for the Paris region Ile-de-France (http://www.vianavigo.com), French national railways (SNCF), and larger cities in France such as Lyon (www.tcl.fr). The data reach end users via different channels: inter-regional trip planning sites, web sites specific to one region or transport operator, displays inside stations, printed paper timetables, etc. 
+
+In 2013 we were carrying out a complete re-write and decided to open source this new version of Navitia. You can find more useless historical information here https://github.com/CanalTP/navitia/wiki/History :)
+
+Kisio controls the Navitia roadmap, following these principles:
 
 * adapted source code (with documentation and adapted comments "only when necessary")
-* modular architecture (autocomplete module, PT module, street network module...)
-* code commit management using the pull-request github system
+* modular architecture (separate components for autocomplete, public transport, street routing, etc.)
+* source code control using Github pull requests 
 * dedicated continuous integration platform
-* dedicated non-regression system
-* 2 weeks development cycle
+* dedicated regression testing system
+* two-week development cycle
 
-# Difference: how make the good choice
+# Differences between Navitia and OpenTripPlanner: how make the right choice
 
-Overall, OTP will shine in data analysis and making analysis maps, and Navitia will star when you need a framework to make every kind of passenger information system (app or web-site...).
+OTP and its new R5 computation module are increasingly used in analyzing public transport networks and visualizing or mapping the results of such an analysis, while Navitia focuses on being a framework for making a wide range of passenger information systems (apps or web sites).
 
-## Why choosing OTP
-OTP is designed to manage mass informations with computing complex request like isochrones, range itinerary, etc. 
-It is really useful to build new analysis tools around people travels.
+## When to choose OTP
+OTP and R5 are designed to manage the mass of information needed to compute complex responses like isochrones, optimization over time ranges, etc. It is particularly useful for building passenger transport analysis tools.
 
-### Source of variation in Journeys
-Several methods used. OTP use "trip Banning" in point to point searches, and a home made algorithm in Modeify to retain suboptimal but interesting routes.
-
-### Technical architecture
-The system is really simple to run and configure on a personal computer. 
-Its monolitic architecture simplifies at most installation and code modification.
-
-## Why choosing Navitia
-Navitia focus on each specific passenger, helping him to choice the best trip between pertinent alternatives.
-It is more useful to build personal information applications. 
-
-### Source of variation in Journeys
-The RAPTOR algorithm has been adapted most on reading result. It gives bounds at each stop in terms of time and number of transfers. Navitia finds all the paths that respect those bounds. This allows us to impose secondary objectives to break ties. For example, if there are two equally fast places to transfer between two lines, we want to choose the one that allows the longest layover time to be safe.
+### How OTP provides multiple alternative itineraries
+Several methods are available. OTP mainly uses "trip banning" in point to point searches: after a path is found the vehicles that path uses are eliminated and the search is re-run. A custom algorithm in Modeify to retain suboptimal but otherwise interesting routes.
 
 ### Technical architecture
-The system is very modular. It allows to deploy navitia in every kind of technical architecture
+When used as a trip planner, the OTP system is quite simple to run and configure on a personal computer. Its monolithic architecture simplifies installation and code modification.
 
-* possibility to adapt power allocation between the front-end module, the different engine modules, the feeding modules... The modular architecture allows you to manage strong consumption
-* possibility to manage multiple geographical regions within a lonely end point. The system masks regional specifications to end users and can be worldwide.
-* possibility to manage developer user account in order to follow consumption of the system
+## When to choose Navitia
+Navitia focus on individual passengers' journeys, helping them choose among relevant alternatives. It is specifically designed as a base upon which to build personal information applications. 
 
-# Feature list
+### How Navitia finds multiple alternative itineraries
+The RAPTOR algorithm has been extended from its original published version. It gives bounds at each stop in terms of time and number of transfers. Navitia finds all the paths that respect those bounds. This allows us to impose secondary objectives to break ties. For example, if there are two equally fast places to transfer between two lines, we want to choose the one that allows the longest layover time to be safe.
 
-_I'm not sure following point has to be there, they might be in the spreadsheet_
-_https://framacalc.org/OTP_Navitia_comparison_
-_https://framacalc.org/Itinerary_feature_
+### Technical architecture
+The system is very modular, which allows Navitia to be deployed in many different configurations. It is more appropriate for a high-throughput hosted open service rather than use on a stand-alone personal computer. Navitia has these characteristics:
 
-## Feeding systems
+* The possibility allocate computing power differently between the front-end module, the different computation modules, the input data processing modules, etc. 
+* The modular architecture allows you to manage heavy traffic.
+* It is possible to manage multiple geographical regions within a single endpoint. The system can have worldwide coverage, matching each user to a region.
+* Developer user accounts exist for bulk re-users of the system, in order to follow their consumption of system resources.
+
+## Input data sources
 
 ### GTFS vs NTFS
 
-Extended format very similar to GTFS, but it has become incompatible. Some changes:
+Navitia uses an extended transit data format that is very similar to GTFS, but has become incompatible. Differences include:
 
-* lines: groups of routes, e.g. RER A is composed of RER A1 A2 A3 A4
-* modes: wider range of mode types, GTFS already allows for this with extended mode codes
-* geometry: trips, lines, routes
+* "Lines" which are groups of GTFS routes, e.g. the line RER A is composed of routes RER A1, A2, A3, and A4
+* There are a wider range of mode types. GTFS provides for this with extended mode codes.
+* Geometries (alignments) are provided for lines and routes, not only trips as in GTFS.
 
-### Real Time
+### Integration of real-time data
 OTP: Description in spreadsheet is for Dijkstra point to point. In Transport Analyst for scenario comparison, we have non-destructive stateless RAPTOR table patching. Network modifications are sent along with an individual request and applied temporarily only for the duration of the request.
 
 Navitia: closures and delays are currently slower to apply in Navitia because both use copy-on-write snapshots, but Navitia makes a full deep copy where OTP uses hierarchical targeted copying, relying on reuse of references and garbage collection.
@@ -120,9 +114,10 @@ Navitia: right now, the algorithm does the job, restricted on a coverage. But we
 
 Navitia: hateoas interface is designed to provide every kind of public transport object and services in a simple way. It allows api users to use Navitia as a framework to make their own web site experience, without instancing any database. Read https://github.com/CanalTP/navitia/blob/dev/documentation/navitia.io/source/integration.rst#public-transportation-objects-exploration-networks-or-lines-or-routes for more explanation.
 
-# Annexes
-## workshop source
+# Appendices
+## Original Workshop Documents
 
-https://framacalc.org/OTP_Navitia_comparison
+This wiki page is a summary of the results of a workshop conducted by Kisio Digital and Conveyal in late 2015. The original notes from that workshop are available on the following pages:
 
-https://framacalc.org/Itinerary_feature
+- https://framacalc.org/OTP_Navitia_comparison
+- https://framacalc.org/Itinerary_feature
