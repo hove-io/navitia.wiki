@@ -10,7 +10,8 @@ Navitia is made up of 6 main modules:
 * Tÿr is the back-office boss
 * Brokk, the postapp, is able to take and deliver all messages between all components
 * Ed is the postgres database
-* Kirin can record real time perturbations in Ed
+* Chaos can feed Navitia with disruptions on generic objects
+* Kirin can feed Navitia with real-time informations
 
 The reserve team, shown on the previous diagram, is made up of:
 * OSM2Ed which can fill Ed with some nodes and ways form OpenStreetMap database (take extracts from [openstreetmap extract form geofabrik](http://download.geofabrik.de/) for example)
