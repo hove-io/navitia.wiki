@@ -67,5 +67,9 @@ gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference
 (whom real name should be nav2RT2nav, but...)
 nav2RT reads real-time data in Ed, then reads planned data from the "data.nav.lz4" files and then write a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary). Every Kraken subscribing the concerned region will be fed by this new "data.nav.lz4"
 
+# Chaos
+Chaos is the web service which implements real-time disruptions aspect of Navitia
+https://github.com/CanalTP/Chaos
+
 # Stat_persistor
 The function is in the name. 
