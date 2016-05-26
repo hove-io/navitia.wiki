@@ -44,7 +44,12 @@ Every message sent must be associated with a specific topic (routing_key):
 * For real-time, the format is as follow: "realtime.contributor"
 * For intra-instance communication, the format is as follows "instance_name.type.etc". For example, Tÿr sends a reload message to Kraken with the following key: "instance_name.task.reload"
 
+# Chaos
+https://github.com/CanalTP/chaos
+Chaos is the web service which implements real-time disruptions aspect of Navitia
+
 # [Kirin](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
+https://github.com/CanalTP/kirin
 Kirin receives real-time events via Brokk in order to record them from the exchange to Ed database. It thereby manages real-time fail-over. 
 It only SQL-persists real-time event (from the exchange to Ed): every Kraken instance is feeding straight by Brokk (well, actually not now, but in a few weeks :) )
 
@@ -67,10 +72,6 @@ gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference
 ## nav2RT
 (whom real name should be nav2RT2nav, but...)
 nav2RT reads real-time data in Ed, then reads planned data from the "data.nav.lz4" files and then write a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary). Every Kraken subscribing the concerned region will be fed by this new "data.nav.lz4"
-
-# Chaos
-Chaos is the web service which implements real-time disruptions aspect of Navitia
-https://github.com/CanalTP/Chaos
 
 # Stat_persistor
 The function is in the name. 
