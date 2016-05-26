@@ -46,10 +46,12 @@ Every message sent must be associated with a specific topic (routing_key):
 
 # Chaos
 https://github.com/CanalTP/chaos
+
 Chaos is the web service which implements real-time disruptions aspect of Navitia
 
 # [Kirin](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
 https://github.com/CanalTP/kirin
+
 Kirin receives real-time events via Brokk in order to record them from the exchange to Ed database. It thereby manages real-time fail-over. 
 It only SQL-persists real-time event (from the exchange to Ed): every Kraken instance is feeding straight by Brokk (well, actually not now, but in a few weeks :) )
 
@@ -74,4 +76,6 @@ gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference
 nav2RT reads real-time data in Ed, then reads planned data from the "data.nav.lz4" files and then write a new "data.nav.lz4" with some structuring perturbations (like a re-structured tramway route after a broken catenary). Every Kraken subscribing the concerned region will be fed by this new "data.nav.lz4"
 
 # Stat_persistor
-The function is in the name. 
+https://github.com/CanalTP/navitia-stat-persistor
+
+Very simple component which can persist every request/response (transiting via Brokk/RabbitMQ) in a PostgreSQL database.
