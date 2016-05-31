@@ -30,6 +30,9 @@ Jörmungandr also makes messages to store statistical data.
 Kraken is the intelligent service :-). It plans journeys, finds times, processes isochron... One Kraken instance handles a specific region. Jormungandr can manage many Kraken, each one stands for a region. 
 So: Jormungandr can be load-balanced, Kraken can be load-balanced, and Jormungandr can manage many distinct regional Kraken. Huh ?
 
+# Brägi
+Brägi is the service which can connect to Elasticsearch instance of Navitia. It can seek and search addresses, POIs, and cities in the database in order to make autocomplete stuff.
+
 # [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq)
 We like to call the navitia instance of rabbitMQ ["Brokk"](http://en.wikipedia.org/wiki/Brokk). It assumes most of the exchanges between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purposes.
 
@@ -53,9 +56,9 @@ Chaos is the web service which implements real-time disruptions aspect of Naviti
 https://github.com/CanalTP/kirin
 
 Kirin receives real-time events via Brokk in order to record them from the exchange to Ed database. It thereby manages real-time fail-over. 
-It only SQL-persists real-time event (from the exchange to Ed): every Kraken instance is feeding straight by Brokk (well, actually not now, but in a few weeks :) )
+It only SQL-persists real-time event (from the exchange to Ed): every Kraken instance is feeding straight by Brokk.
 
-Related connectors (like the next-to-come Chaos) have to transform specific formats into the Navitia diagram model and to publish results on Brokk.
+Related connectors (like Chaos) have to transform specific formats into the Navitia diagram model and to publish results on Brokk.
 
 Every real-time provider is associated with a topic, formatted as "realtime.provider". Specific real-time connectors (as the upcoming ws Chaos) publish their event on the global RabbitMQ exchange ("navitia" by default) using their topic. All subscribers can then receive these events.
 
