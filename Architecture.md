@@ -31,7 +31,7 @@ Kraken is the intelligent service :-). It plans journeys, finds times, processes
 So: Jormungandr can be load-balanced, Kraken can be load-balanced, and Jormungandr can manage many distinct regional Kraken. Huh ?
 
 # Brägi
-Brägi is the service which can connect to Elasticsearch instance of Navitia. It can seek and search addresses, POIs, and cities in the database in order to make autocomplete stuff.
+Brägi is the service that abstract Elasticsearch to Jormungandr. It searches addresses, POIs, and cities in the database in order to make autocomplete stuff.
 
 # [RabbitMQ](http://en.wikipedia.org/wiki/Rabbitmq)
 We like to call the navitia instance of rabbitMQ ["Brokk"](http://en.wikipedia.org/wiki/Brokk). It assumes most of the exchanges between navitia components. The only exception is the communication between Jormungandr and Kraken, which uses zmq for performance purposes.
@@ -50,7 +50,7 @@ Every message sent must be associated with a specific topic (routing_key):
 # Chaos
 https://github.com/CanalTP/chaos
 
-Chaos is the web service which implements real-time disruptions aspect of Navitia
+Chaos is the web service which implements disruptions aspect of Navitia.
 
 # [Kirin](http://en.wikipedia.org/wiki/Sindri_%28mythology%29)
 https://github.com/CanalTP/kirin
