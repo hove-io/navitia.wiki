@@ -56,7 +56,7 @@ There are many types of rank voting. Most of them are Condorcet methods, named f
 
 After studying the different systems, we choose the Tideman method. This method performs well when the voters do not rank all the candidates.
 
-Lets run Tideman on our example. First, pairwise election results is computed:
+Lets run Tideman on our example. First, pairwise election results are computed:
 
 |   | A | B | C |
 |---|---|---|---|
