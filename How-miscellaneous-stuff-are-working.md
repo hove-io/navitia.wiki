@@ -22,6 +22,8 @@ TODO: filters and sort
 
 # journeys
 
+Based on Raptor. But with lots of enhancements to be descripted here...
+
 # PTref
 
 # route_schedules and stop_schedules
