@@ -81,8 +81,6 @@ There is a cycle, thus there is no `Condorcet winner`. The Tideman method says t
 
 The topological sort of our graph is now C->A->B. This is our solution, corresponding to the first time table.
 
-TODO
-
 # Computation problems
 
 This method is quite costly to compute. Thus, we make a custom implementation that limits its average complexity for our case.
