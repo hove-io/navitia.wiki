@@ -34,4 +34,16 @@ Generating time tables is not a trivial problem. For example, these two time tab
 |  7 |10:00|     |09:00|
 |  8 |11:00|     |10:00|
 
+These two time tables do not have their times sorted at the stop point 6. In fact, on this example, there is no solution with every line sorted.
 
+Intuitively, we would like the times at a stop to be sorted as much as possible. Each stop point can rank the vehicles by order of preference. It looks like a ranked vote, in which voters rank outcomes in a hierarchy on the ordinal scale. Here, stop points (the voters) vote for the vehicles (the candidates). A stop point preferring a vehicle A to a vehicle B means that it prefers that vehicle A appears before vehicle B.
+
+For our example, the votes are:
+ - 1: A > B
+ - 2: A > B
+ - 3: A > B
+ - 4: blank vote
+ - 5: blank vote
+ - 6: B > C > A
+ - 7: C > A
+ - 8: C > A
