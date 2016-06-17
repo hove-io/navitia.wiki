@@ -1,12 +1,12 @@
 # Introduction
 
-Time tables are tables for visualizing the passage times of vehicles at the stop points. For example:
+Time tables are tables to visualize the passage times of vehicles at the stop points. For example:
 
-|stop|  A  |  B  |  C  |
-|----|-----|-----|-----|
-|  1 |10:00|11:00|13:00|
-|  2 |10:30|11:30|13:37|
-|  3 |11:00|12:00|14:00|
+|stop  |dragster|De Lorean|Millenium Falcon|
+|------|-----|-----|-----|
+|London|10:00|11:00|13:00|
+| Paris|10:30|11:30|13:37|
+|  Roma|11:00|12:00|14:00|
 
 In this example, there are 3 vehicles A, B and C that stop to the stop points 1, 2 and 3.
 
@@ -62,6 +62,6 @@ Lets run Tideman on our example.
 
 This method is quite costly to compute. Thus, we make a custom implementation that limit its average complexity for our case.
 
-# Conclusion
+# Stop points' revolution
 
 Thanks to this work, navitia can now propose a great ordering of the vehicle in the time tables, with a fun algorithm.
