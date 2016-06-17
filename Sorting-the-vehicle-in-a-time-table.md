@@ -2,13 +2,13 @@
 
 Time tables are tables to visualize the passage times of vehicles at the stop points. For example:
 
-|stop  |dragster|De Lorean|Millenium Falcon|
+|stop  |K2000|De Lorean|Millenium Falcon|
 |------|-----|-----|-----|
 |London|10:00|11:00|13:00|
 | Paris|10:30|11:30|13:37|
 |  Roma|11:00|12:00|14:00|
 
-In this example, there are 3 vehicles A, B and C that stop to the stop points 1, 2 and 3.
+In this example, there are 3 vehicles K2000, De Lorean and Millenium Falcon that stop to the stop points London, paris and Roma.
 
 Generating time tables is not a trivial problem. For example, these two time tables are valid:
 
