@@ -81,6 +81,10 @@ The topological sort of the created graph is C, A, B. This is our solution, corr
 
 This method is quite costly to compute. Thus, we make a custom implementation that limits its average complexity for our case.
 
+TODO
+
+https://github.com/CanalTP/navitia/pull/1366
+
 # Stop points' revolution
 
 Thanks to this work, navitia can now propose a great ordering of the vehicles in the time tables. The stop points' revolution is a success: they banished the old tyrannic algorithm and can now live in a democracy with a fair voting method!
