@@ -50,3 +50,8 @@ For our example, the votes are:
 
 There are many types of ranked voting. Most of them are Condorcet methods, named for the 18th-century French mathematician and philosopher Marie Jean Antoine Nicolas Caritat, the Marquis de Condorcet.
 
+After studying the different systems, we choose the Tideman method. This method performs well  when the voters do not rank all the candidates.
+
+This method is quite costly to compute. Thus, we make a custom implementation that limit its average complexity for our case.
+
+Thanks to this work, navitia can now propose a great ordering of the vehicle in the time tables, with a fun algorithm.
