@@ -8,7 +8,7 @@ Time tables are tables to visualize the passage times of vehicles at the stop po
 | Paris|10:30|11:30|13:37|
 |  Roma|11:00|12:00|14:00|
 
-In this example, there are 3 vehicles K2000, De Lorean and Millenium Falcon that stop to the stop points London, Paris and Roma.
+In this example, there are 3 vehicles K2000, De Lorean and Millenium Falcon that stop at the stop points London, Paris and Roma.
 
 Generating time tables is not a trivial problem. For example, these two time tables are valid:
 
@@ -52,7 +52,7 @@ For our example, the votes are:
 
 # The Tideman method
 
-There are many types of ranked voting. Most of them are Condorcet methods, named for the 18th-century French mathematician and philosopher Marie Jean Antoine Nicolas Caritat, the Marquis de Condorcet.
+There are many types of rank voting. Most of them are Condorcet methods, named for the 18th-century French mathematician and philosopher Marie Jean Antoine Nicolas Caritat, the Marquis de Condorcet.
 
 After studying the different systems, we choose the Tideman method. This method performs well  when the voters do not rank all the candidates.
 
@@ -85,7 +85,7 @@ TODO
 
 # Computation problems
 
-This method is quite costly to compute. Thus, we make a custom implementation that limit its average complexity for our case.
+This method is quite costly to compute. Thus, we make a custom implementation that limits its average complexity for our case.
 
 # Stop points' revolution
 
