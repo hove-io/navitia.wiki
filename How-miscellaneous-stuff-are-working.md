@@ -24,12 +24,8 @@ TODO: filters and sort
 
 Based on Raptor. But with lots of enhancements to be descripted here...
 
-# PTref
-
 # route_schedules and stop_schedules
 
 [Sorting the vehicle in a time table](Sorting-the-vehicle-in-a-time-table)
 
 # departures and arrivals
-
-# disruptions
