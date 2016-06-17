@@ -77,7 +77,7 @@ There is a cycle, thus there is no Condorcet winner. The Tideman method says tha
 
 The topological sort of the created graph is C, A, B. This is our solution, corresponding to the first time table.
 
-# Computation problems
+# Performances
 
 Let n be the number of vertices, and e be the number of edges. O(e) = O(n²).  The worst case complexity of the straightforward implementation is
 
