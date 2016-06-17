@@ -50,13 +50,18 @@ For our example, the votes are:
  - 7: C > A
  - 8: C > A
 
-# the Tideman method
+# The Tideman method
 
 There are many types of ranked voting. Most of them are Condorcet methods, named for the 18th-century French mathematician and philosopher Marie Jean Antoine Nicolas Caritat, the Marquis de Condorcet.
 
 After studying the different systems, we choose the Tideman method. This method performs well  when the voters do not rank all the candidates.
 
-Lets run Tideman on our example.
+Lets run Tideman on our example. First, pairwise election results is computed:
+
+|   | A | B | C |
+| A |   | 3 | 0 |
+| B | 1 |   | 1 |
+| C | 3 | 0 |   |
 
 TODO
 
