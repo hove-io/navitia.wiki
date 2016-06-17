@@ -79,11 +79,21 @@ The topological sort of the created graph is C, A, B. This is our solution, corr
 
 # Computation problems
 
-This method is quite costly to compute. Thus, we make a custom implementation that limits its average complexity for our case.
+Let n be the number of vertices, and e be the number of edges. O(e) = O(n²).  The worst case complexity of the straightforward implementation is
 
-TODO
+  O(e * (n + e)) = O(e²) = O(n⁴)
 
-https://github.com/CanalTP/navitia/pull/1366
+In practice, this algorithm is too costly for big route schedules.  Let k be the number of edges that will be removed.  O(k) = O(n²).  In practice, it seems that Ω(k) = Ω(n).  If we do binary search to find each edges that we need to remove, the complexity is
+
+  O(k * log(e) * (n + e)) = O(k * n² * log(n²)) = O(k * n² * log(n))
+
+Thus, in our case, this algorithm seems to run in
+
+  Ω(k * n² * log(n)) = Ω(n³ * log(n))
+
+which is much better than the naive implementation.  In practice, our problematic case run in 33s using the naive algorithm, and 1s using the binary search.
+
+For the details and the implementation, you can see [navitia's pull request #1366](https://github.com/CanalTP/navitia/pull/1366).
 
 # Stop points' revolution
 
