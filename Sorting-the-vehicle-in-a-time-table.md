@@ -56,7 +56,9 @@ There are many types of ranked voting. Most of them are Condorcet methods, named
 
 After studying the different systems, we choose the Tideman method. This method performs well  when the voters do not rank all the candidates.
 
-Lets run Tideman on our example. 
+Lets run Tideman on our example.
+
+TODO
 
 # Computation problems
 
