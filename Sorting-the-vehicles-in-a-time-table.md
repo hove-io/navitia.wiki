@@ -8,7 +8,7 @@ Time tables are tables to visualize the passage times of vehicles at the stop po
 | Paris|10:30|11:30|13:37|
 |  Roma|11:00|12:00|14:00|
 
-In this example, there are 3 vehicles K2000, De Lorean and Millenium Falcon that stop at the stop points London, Paris and Roma.
+In this example, there are 3 vehicles: K2000, De Lorean and Millenium Falcon. They stop at the stop points London, Paris and Roma.
 
 Generating time tables is not a trivial problem. For example, these two time tables are valid:
 
@@ -54,7 +54,7 @@ For our example, the votes are:
 
 There are many types of rank voting. Most of them are Condorcet methods, named for the 18th-century French mathematician and philosopher Marie Jean Antoine Nicolas Caritat, the Marquis de Condorcet.
 
-After studying the different systems, we choose the Tideman method. This method performs well  when the voters do not rank all the candidates.
+After studying the different systems, we choose the Tideman method. This method performs well when the voters do not rank all the candidates.
 
 Lets run Tideman on our example. First, pairwise election results is computed:
 
@@ -64,22 +64,24 @@ Lets run Tideman on our example. First, pairwise election results is computed:
 | B | 1 |   | 1 |
 | C | 3 | 0 |   |
 
+It can be read as "there are 3 voters (1, 2 and 3) that prefer A to B".
+
 It gives the following graph, using the difference of the pairwise results as the weights:
 ```
-A --- 2 --> B
-^          /
- \        /
-  3      1
-   \    /
-    C <
+A <-- 2 --- B
+ \          ^
+  \        /
+   3      1
+    \    /
+     > C
 ```
 
-There is a cycle, thus there is no `Condorcet winner`. The Tideman method says that we order the edges in descending order, adding them to the graph in this order if it does not introduce a cycle. A topological sort gives then the order of the candidate. So:
- - Adding C->A... OK.
- - Adding A->B... OK.
- - Adding B->C... Fail! B->C is not added to the graph.
+There is a cycle, thus there is no Condorcet winner. The Tideman method says that we order the edges in descending order, adding them to the graph in this order if it does not introduce a cycle. A topological sort gives then the order of the candidate. So:
+ - Adding A->C... OK.
+ - Adding B->A... OK.
+ - Adding C->B... Fail! C->B is not added to the graph.
 
-The topological sort of our graph is now C->A->B. This is our solution, corresponding to the first time table.
+The topological sort of the created graph is C, A, B. This is our solution, corresponding to the first time table.
 
 # Computation problems
 
@@ -87,4 +89,4 @@ This method is quite costly to compute. Thus, we make a custom implementation th
 
 # Stop points' revolution
 
-Thanks to this work, navitia can now propose a great ordering of the vehicle in the time tables, with a fun algorithm.
+Thanks to this work, navitia can now propose a great ordering of the vehicles in the time tables. The stop points' revolution is a success: they banished the old tyrannic algorithm and can now live in a democracy with a fair voting method!
