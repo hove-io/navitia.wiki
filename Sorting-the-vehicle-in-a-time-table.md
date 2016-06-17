@@ -74,7 +74,7 @@ A --- 2 --> B
     C <
 ```
 
-There is a cycle, thus there is no Condorcet winner. The Tideman method say that we order the edges in descending order, adding them to the graph in this order if it does not introduce a cycle. A topological sort gives then the order of the candidate. So:
+There is a cycle, thus there is no `Condorcet winner`. The Tideman method says that we order the edges in descending order, adding them to the graph in this order if it does not introduce a cycle. A topological sort gives then the order of the candidate. So:
  - Adding C->A... OK.
  - Adding A->B... OK.
  - Adding B->C... Fail! B->C is not added to the graph.
