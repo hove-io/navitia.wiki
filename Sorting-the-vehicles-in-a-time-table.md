@@ -83,7 +83,7 @@ Let n be the number of vertices, and e be the number of edges. O(e) = O(n²).  T
 
   O(e * (n + e)) = O(e²) = O(n⁴)
 
-In practice, this algorithm is too costly for big route schedules.  Let k be the number of edges that will be removed.  O(k) = O(n²).  In practice, it seems that Ω(k) = Ω(n).  If we do binary search to find each edges that we need to remove, the complexity is
+In practice, this algorithm is too costly for big route schedules.  Let k be the number of edges that will be removed.  O(k) = O(n²).  In practice, it seems that Ω(k) = Ω(n).  If we use binary searches to find each edges that we need to remove, the complexity is
 
   O(k * log(e) * (n + e)) = O(k * n² * log(n²)) = O(k * n² * log(n))
 
