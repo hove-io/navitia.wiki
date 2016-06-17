@@ -70,7 +70,7 @@ It gives the following graph, using the difference of the pairwise results as th
 
 ![graph](images/time_table_graph.png)
 
-There is a cycle, thus there is no Condorcet winner. The Tideman method says that we order the edges in descending order, adding them to the graph in this order if it does not introduce a cycle. A topological sort gives then the order of the candidate. So:
+There is a cycle, thus there is no Condorcet winner. The Tideman method says that we order the edges in descending order, adding them to the graph in this order if it does not introduce a cycle. A topological sort on the created acyclic graph gives the order of the candidate. So:
  - Adding A->C... OK.
  - Adding B->A... OK.
  - Adding C->B... Fail! C->B is not added to the graph.
