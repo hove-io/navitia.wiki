@@ -68,7 +68,7 @@ It can be read as "there are 3 voters (1, 2 and 3) that prefer A to B".
 
 It gives the following graph, using the difference of the pairwise results as the weights:
 
-<img alt="graph" src="images/time_table_graph.png" width="300"/>
+<img alt="graph" src="images/time_table_graph.png" height="300"/>
 
 There is a cycle, thus there is no Condorcet winner. The Tideman method says that we order the edges in descending order, adding them to the graph in this order if it does not introduce a cycle. A topological sort on the created acyclic graph gives the order of the candidate. So:
  - Adding A->C... OK.
