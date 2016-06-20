@@ -64,9 +64,7 @@ Lets run Tideman on our example. First, pairwise election results are computed:
 | B | 1 |   | 1 |
 | C | 3 | 0 |   |
 
-It can be read as "there are 3 voters (1, 2 and 3) that prefer A to B".
-
-It gives the following graph, using the difference of the pairwise results as the weights:
+The pairwise election result shows that "3 voters (1, 2 and 3) prefer A to B" and that "1 voter (6) prefers B to A". Then, A is prefered to B with a score of 2. Using this idea, a graph is generated using the differences of the pairwise results:
 
 <img alt="graph" src="images/time_table_graph.png" width="300"/>
 
