@@ -77,17 +77,17 @@ The topological sort of the created graph is C, A, B. This is our solution, corr
 
 # Performances
 
-Let n be the number of vertices, and e be the number of edges. O(e) = O(n²).  The worst case complexity of the straightforward implementation is
+Let _n_ be the number of vertices, and _e_ be the number of edges. O(_e_) = O(_n_²).  The worst case complexity of the straightforward implementation is
 
-  O(e * (n + e)) = O(e²) = O(n⁴)
+  O(_e_ * (_n_ + _e_)) = O(_e_²) = O(_n_⁴)
 
-In practice, this algorithm is too costly for big time tables.  Let k be the number of edges that will be removed.  O(k) = O(n²).  In practice, it seems that Ω(k) = Ω(n).  If we use binary searches to find each edges that we need to remove, the complexity is
+In practice, this algorithm is too costly for big time tables.  Let _k_ be the number of edges that will be removed.  O(_k_) = O(_n_²).  In practice, it seems that Ω(_k_) = Ω(_n_).  If we use binary searches to find each edges that we need to remove, the complexity is
 
-  O(k * log(e) * (n + e)) = O(k * n² * log(n²)) = O(k * n² * log(n))
+  O(_k_ * log(_e_) * (_n_ + _e_)) = O(_k_ * _n_² * log(_n_²)) = O(_k_ * _n_² * log(_n_))
 
 Thus, in our case, this algorithm seems to run in
 
-  Ω(k * n² * log(n)) = Ω(n³ * log(n))
+  Ω(_k_ * _n_² * log(_n_)) = Ω(_n_³ * log(_n_))
 
 which is much better than the naive implementation.  In practice, our problematic case run in 33 seconds using the naive algorithm, and 1 seconds using the binary searches.
 
