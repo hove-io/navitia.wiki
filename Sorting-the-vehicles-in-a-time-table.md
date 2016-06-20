@@ -97,4 +97,4 @@ For the details and the implementation, you can see [navitia's pull request #136
 
 # Stop points' revolution
 
-Thanks to this work, navitia can now propose a great ordering of the vehicles in the time tables. The stop points' revolution is a success: they banished the old tyrannic algorithm and can now live in a democracy with a fair voting method!
+Thanks to this work, navitia can now propose a great ordering of the vehicles in the time tables. The stop points' revolution is a success: they banished the old tyrannic algorithm and can now live in democracy with a fair voting method!
