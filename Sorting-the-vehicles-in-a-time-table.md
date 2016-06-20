@@ -1,4 +1,4 @@
-# Introduction
+# What are "time tables" ?
 
 Time tables are tables to visualize the passage times of vehicles at the stop points. For example:
 
@@ -10,7 +10,9 @@ Time tables are tables to visualize the passage times of vehicles at the stop po
 
 In this example, there are 3 vehicles: K2000, De Lorean and Millenium Falcon. They stop at the stop points London, Paris and Roma.
 
-Generating time tables is not a trivial problem. For example, these two time tables are valid:
+# Issue
+
+Generating time tables is not a trivial problem. For example, these two time tables represent the same vehicles and they both seem correct:
 
 |stop|  C  |  A  |  B  |
 |----|-----|-----|-----|
@@ -38,7 +40,7 @@ These two time tables do not have their times sorted at the stop point 6. In fac
 
 # Rank voting
 
-Intuitively, we would like the times at a stop point to be sorted as much as possible. Each stop point can rank the vehicles by order of preference. It looks like a rank voting, in which voters rank outcomes in a hierarchy on the ordinal scale. Here, stop points (the voters) vote for the vehicles (the candidates). A stop point preferring a vehicle A to a vehicle B means that it prefers that vehicle A appears before vehicle B.
+Intuitively, we would like the times at a stop point to be sorted as much as possible. Each stop point can rank the vehicles by order of preference. It looks like a rank voting, in which voters rank the candidates by preference. Here, stop points (the voters) vote for the vehicles (the candidates). A stop point preferring a vehicle A to a vehicle B means that it prefers that vehicle A appears before vehicle B.
 
 For our example, the votes are:
  - 1: A > B
