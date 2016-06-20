@@ -38,7 +38,7 @@ These two time tables do not have their times sorted at the stop point 6. In fac
 
 # Rank voting
 
-Intuitively, we would like the times at a stop point to be sorted as much as possible. Each stop point can rank the vehicles by order of preference. It looks like a ranked voting, in which voters rank outcomes in a hierarchy on the ordinal scale. Here, stop points (the voters) vote for the vehicles (the candidates). A stop point preferring a vehicle A to a vehicle B means that it prefers that vehicle A appears before vehicle B.
+Intuitively, we would like the times at a stop point to be sorted as much as possible. Each stop point can rank the vehicles by order of preference. It looks like a rank voting, in which voters rank outcomes in a hierarchy on the ordinal scale. Here, stop points (the voters) vote for the vehicles (the candidates). A stop point preferring a vehicle A to a vehicle B means that it prefers that vehicle A appears before vehicle B.
 
 For our example, the votes are:
  - 1: A > B
