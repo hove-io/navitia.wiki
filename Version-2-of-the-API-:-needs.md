@@ -1,0 +1,45 @@
+This page references all the misdirected needs.
+
+# generic
+## DateTimes
+
+* We forgot to show time zones : "20160929T175000+2"
+* "-" are better : "2016-09-29T175000+2"
+* same format in requests and responses
+
+## geoJson
+
+* "/coverage" exposes WKT, there is lots of geoJson : we have to be consistent
+* every geoJson are enabled by default: it should be disabled by default, with a "enable_geojson" params
+* the ODT lines schemas (and cabs zones) should represent area and not only a stop list
+
+## http headers
+
+* with real-time information, a "max-age" information could be nice (with 304 http code implementation?)
+
+## coordinate
+
+* to be consistent with GTFS, we should replace "lon" "lat" with "latitude" "longitude" 
+
+# services
+
+## places
+* best management with empty lists: give an empty list :)  or a 404
+
+## journeys
+* replace "forbidden_uris" with "banned_id"
+* replace "max_duration_to_pt" with "max_fallback_duration"
+* replace "first_section_mode" and "last_section_mode" with "first_fallback_mode" and "last_fallback_mode"
+* vehicle position
+* rename "crow_fly" with "teleport" when null
+* more consistent with "name" vs "label" property. "name" should be for internal uses, "label" to display.
+
+## route_schedules
+* replace "forbidden_uris" with "banned_id"
+* vehicle position
+* flag on exact date when request with a calendar (not a date) and for a cross-midnight VJ
+
+# objects
+
+## Vehicle_journeys
+* there are awful
