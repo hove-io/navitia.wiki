@@ -1,4 +1,5 @@
 This page references all the misdirected needs.
+If you want to oppose some idea, just add a pros/cons section to it.
 
 # generic
 ## DateTimes
@@ -40,6 +41,8 @@ This page references all the misdirected needs.
 * flag on exact date when request with a calendar (not a date) and for a cross-midnight VJ
 
 # objects
+* Have only `id` everywhere
+* `code` is either stored in `codes` or in `name`, but not just as `code`
 
 ## Vehicle_journeys
 * there are awful
