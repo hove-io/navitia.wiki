@@ -3,6 +3,7 @@
 
 # Stand-alone GeoRef (for walk, bike, car journeys)
   * we are in progress, working with mapZen on a more accurate car/bike/walking routing service
+  * we should be able to use it in indoor itinerary too
 
 # Done
 * 2 brand new services around isochrones
