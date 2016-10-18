@@ -12,6 +12,6 @@ So in 2004, we released NAViTiA 1 (note the ugly camel case, proud of it in 2004
 
 Then came open data, then came c++11, then came Hateoas, then came some great developpers at Kisio Digital and then came the consciousness that traveler information is really helpful and expected. 
 
-So, 3 years ago, from a blank page, the upgraded developper's team started to put some really great ideas to write this current project, in order to open it. Thus you can now take it and make it better.
+So, in 2013, from a blank page, the upgraded developper's team started to put some really great ideas to write this current project, in order to open it. Thus you can now take it and make it better.
 
 With some more really cool stuff in it.
