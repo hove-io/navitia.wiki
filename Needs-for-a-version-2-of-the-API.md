@@ -24,7 +24,7 @@ If you want to oppose some idea, just add a pros/cons section to it.
 
 ## GraphQL
 
-* We have the possibility to activate/deactivate heavy parts of the responses, but maybe using a GraphQL can be nice. The cost on response-time and on maintenance has to be watched, though.
+* We have the possibility to activate/deactivate heavy parts of the responses, but maybe using GraphQL can be nice. The cost on response-time and on maintenance has to be watched, though.
 
 # services
 
