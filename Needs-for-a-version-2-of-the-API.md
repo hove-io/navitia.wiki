@@ -22,6 +22,10 @@ If you want to oppose some idea, just add a pros/cons section to it.
 
 * to be consistent with GTFS, we should replace "lon" "lat" with "latitude" "longitude" 
 
+## GraphQL
+
+* We have the possibility to activate/deactivate heavy parts of the responses, but maybe using a GraphQL can be nice. The cost on response-time and on maintenance has to be watched, though.
+
 # services
 
 ## places
