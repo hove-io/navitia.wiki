@@ -21,7 +21,7 @@ Navitia is an open source web service which acts as a framework on which front e
 * Timetables/schedules for transit lines
 * Upcoming departures and arrivals at a given stop
 
-The Navitia API is provided as a hosted open service at http://api.navitia.io/ and is pre-loaded with open data from several regions.
+The Navitia API is provided as a hosted open service at https://api.navitia.io/ and is pre-loaded with open data from several regions.
 
 Navitia is released under the AGPL license.
 
