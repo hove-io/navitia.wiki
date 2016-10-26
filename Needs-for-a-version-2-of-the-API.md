@@ -7,6 +7,7 @@ If you want to oppose some idea, just add a pros/cons section to it.
 * We forgot to show time zones : "20160929T175000+2"
 * "-" are better : "2016-09-29T175000+2"
 * same format in requests and responses
+* Pay also attention to durations and respect standards on that (like for hour of day)
 
 ## geoJson
 
