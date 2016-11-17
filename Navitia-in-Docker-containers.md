@@ -21,7 +21,7 @@ way, and on any kind of platform, offering:
 Docker images are architectured in a way such that updating Navitia to the latest version is as simple
 as replacing old images with new ones and restarting them.
 For this to be possible, all data must be kept in folder external to docker containers, accessed
-via folder bindings (known to docker as 'volumes'). This feature is still under active development.
+via folder bindings (known to docker as 'volumes'). This feature is still under development.
 
 The project sources are there : https://github.com/CanalTP/docker_navitia
 
