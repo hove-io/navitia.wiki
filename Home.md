@@ -1,7 +1,7 @@
 Welcome to the navitia wiki!
 
 Navitia is written in python/c++, here are some alternatives:
-* [OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner): the best known, written in java
+* [OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner): written in java
 * [rrrr](https://github.com/bliksemlabs/rrrr): the lightest one, written in python/c
 * [Synthese](https://github.com/Open-Transport/synthese): the largest functionalities, written in c++.
 
