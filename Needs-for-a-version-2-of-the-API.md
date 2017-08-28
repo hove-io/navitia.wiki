@@ -21,7 +21,7 @@ If you want to oppose some idea, just add a pros/cons section to it.
 
 ## coordinate
 
-* to be consistent with GTFS, we should replace "lon" "lat" with "latitude" "longitude" 
+* to be consistent with GTFS, we should replace "lon" "lat" with "latitude" "longitude" , and be float instead of string
 
 ## GraphQL
 
