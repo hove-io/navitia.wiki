@@ -32,7 +32,7 @@ The system was written to manage data for the Paris region Ile-de-France (http:/
 
 In 2013 we were carrying out a complete re-write and decided to open source this new version of Navitia. You can find more useless historical information here https://github.com/CanalTP/navitia/wiki/History :)
 
-Kisio controls the Navitia roadmap, following these principles:
+Kisio Digital controls the Navitia roadmap, following these principles:
 
 * adapted source code (with documentation and adapted comments "only when necessary")
 * modular architecture (separate components for autocomplete, public transport, street routing, etc.)
@@ -82,7 +82,7 @@ Navitia uses an extended transit data format that is very similar to GTFS, but h
 
 OTP is able to receive GTFS-RT real-time delays, cancellations etc. as a continuous stream. They are immediately visible in routing results. Somewhat related: for network analysis scenarios, we have a system for stateless non-destructive patching of the RAPTOR timetables. Network modifications are sent along with an individual request and applied temporarily only for the duration of the request.
 
-In Navitia, delays and cancellations are currently somewhat slow to apply because they are both implemented using copy-on-write snapshots. Navitia makes a full deep copy where OTP uses hierarchical targeted copying, relying on reuse of references and garbage collection.
+In Navitia, delays and cancellations are currently somewhat slow (~1 sec per 1000000 stop-times) to apply because they are both implemented using copy-on-write snapshots. Navitia makes a full deep copy where OTP uses hierarchical targeted copying, relying on reuse of references and garbage collection.
 
 ## Web services
 
