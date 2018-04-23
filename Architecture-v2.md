@@ -20,7 +20,7 @@ The others services are:
   - [Statitics logger](https://github.com/CanalTP/navitia-stat-logger) and [analyzer](https://github.com/CanalTP/spark-stat-analyzer)
 
 
-##Tyr
+## Tyr
 Tyr is the webservice used as backoffice for navitia, it handle a lot of thing.
 It is not maid to be exposed on internet as their is no authentication on it.
 
@@ -30,7 +30,7 @@ It main features are:
   - Coverages configuration
   - Managing data integration
 
-##ED
+## ED
 ED is the Data integration subsystem, while Tyr manage the data integration, ED is responsible of doing it.
 ED is composed of two databases and a few binaries.
 
@@ -51,7 +51,7 @@ The main binaries are:
 
 These binaries are executed by tyr, and as such must be installed in the PATH of the user executing tyr-worker
 
-##Kraken
+## Kraken
 Kraken is the core of the system. It is responsible of the data of a coverage.
 Kraken provide these functionalities:
 
@@ -61,7 +61,7 @@ Kraken provide these functionalities:
  - data referential
  - disruptions
 
-##Jormungandr
+## Jormungandr
 Jormungandr is the front web services, it provides every functionalities of Navitia to the outside world.
 It handle authentication, authorisation and other boring stuff.
 It have to choose the best backend for every call, in most case there is only one: kraken.
