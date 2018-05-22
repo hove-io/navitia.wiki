@@ -40,6 +40,7 @@ If you want to oppose some idea, just add a pros/cons section to it.
 * rename "crow_fly" with "teleport" when null
 * more consistent with "name" vs "label" property. "name" should be for internal uses, "label" to display.
 * manage multiple lines doing same route between 2 stop points. For example: from A > take "line 2" or "line 3" > To B
+* No_Solution should return a 404, not a 200 like "No_Origin" and others
 
 ## route_schedules
 * replace "forbidden_uris" with "banned_id"
