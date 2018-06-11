@@ -8,3 +8,4 @@ This is list of thing that we might to do in the future. Order isn't significant
   - overhaul of kraken to reduce integration time of realtime
   - centralize configuration of coverage and make it updatable without restart
   - overhaul of deployment
+  - mem leak in kraken
