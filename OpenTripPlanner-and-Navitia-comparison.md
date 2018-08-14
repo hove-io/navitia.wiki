@@ -121,4 +121,37 @@ Navitia's HATEOAS interface is designed to provide information on every kind of 
 This wiki page is a summary of the results of a workshop conducted by Kisio Digital and Conveyal in late 2015. The original notes from that workshop are available on the following pages:
 
 - https://framacalc.org/OTP_Navitia_comparison
+
+|Sphere | Feature | Navitia | OTP|
+|-------|---------|---------|-----|
+|Web service | RestFul API | Yes | Yes | OTP: not truly RESTful, just web service API|
+| | URIs | yes | yes | OTP: transit index API has a decently structured URL tree. Recent contribution supplies a generic query language for PT objects.|
+| |  |  |  | |
+|Schedules | get schedule at a stop | yes | so-so | OTP: not nicely formatted, but API methods exist to fetch upcoming vehicles at a stop.|
+| | get schedule for all trips on a route | yes | so-so | OTP: not very sophisticated, must fetch trips individually, no automatic formatting into a nice schedule sheet.|
+| | filtering schedules and objects in REST API | yes | so-so | OTP: certain endpoints have geographic and ID based filters. Generic query language may soon be available.|
+| | upcoming arrivals/departures at a stop(area) | so-so | yes | Navitia: with slow real time, in the roadmap; OTP: with real-time delays, but each stop must be queried individually.|
+| |  |  |  | |
+|Geocoding | autocomplete | yes | prototype | OTP: standard method is to use a third party geocoder account, but has a built in prototype geocoder|
+| | spelling mistake | yes | yes | OTP: Lucene phonetic normalization|
+| | input mistake | yes | so-so | OTP: it's a prototype, used mostly in testing. We usually rely on external services.|
+| | sentence mistake (ie Manhattan vs Man-hattan) | yes | so-so | |
+| | house number not in data | yes | no | OTP: does not load house numbers from OSM, only stops and corners|
+| | reverse geocoding | yes | not integrated | OTP: third party can be used|
+| |  |  |  | |
+|Transport data | Autocomplete on transport objects | yes | so-so | OTP: only stops are indexed, but this can easily be extended.|
+| | Exploring the referential via API (Hateoas) | yes | no | OTP: no real drive to make API hateos-compliant|
+| | Combining filters |  | no | OTP: could become possible with GraphQL extension|
+| | Proximity filters |  |  | |
+| |  |  |  | |
+|Debugging tool |  |  |  | |
+| |  |  |  | OTP: integrated Javascript interface, tile layers for debugging graph edges and permissions|
+| |  |  |  | OTP: Native Java graph browser with steppable visualisation of search progress|
+| |  |  |  | navitia: dump qgis with ifdef, navitia explorer|
+| |  |  |  | |
+|Data analysis | Basic isochrons at Date-Time | yes | yes | |
+| | Isochrons in Time window |  | yes | |
+| | Isochrons with walking at end |  | yes | |
+
 - https://framacalc.org/Itinerary_feature
+
