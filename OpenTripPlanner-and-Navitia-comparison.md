@@ -121,11 +121,16 @@ Navitia's HATEOAS interface is designed to provide information on every kind of 
 This wiki page is a summary of the results of a workshop conducted by Kisio Digital and Conveyal in late 2015. The original notes from that workshop are available on the following pages:
 
 - https://framacalc.org/OTP_Navitia_comparison
+- https://framacalc.org/Itinerary_feature
+
+## Basic featuring
 
 |Sphere | Feature | Navitia | OTP|
 |-------|---------|---------|-----|
 |Web service | RestFul API | Yes | Yes | OTP: not truly RESTful, just web service API|
 | | URIs | yes | yes | OTP: transit index API has a decently structured URL tree. Recent contribution supplies a generic query language for PT objects.|
+| |  |  |  | |
+|Itinerary |See below |  |  | |
 | |  |  |  | |
 |Schedules | get schedule at a stop | yes | so-so | OTP: not nicely formatted, but API methods exist to fetch upcoming vehicles at a stop.|
 | | get schedule for all trips on a route | yes | so-so | OTP: not very sophisticated, must fetch trips individually, no automatic formatting into a nice schedule sheet.|
@@ -153,5 +158,42 @@ This wiki page is a summary of the results of a workshop conducted by Kisio Digi
 | | Isochrons in Time window |  | yes | |
 | | Isochrons with walking at end |  | yes | |
 
-- https://framacalc.org/Itinerary_feature
+## Itinerary featuring
 
+|Sphere | Feature | Navitia | OTP | note|
+|-------|---------|---------|-----|-----|
+|Public transport | nxm | yes | not in api | Available in algo|
+| | over midnight connection | yes | yes | |
+| | minimum transfer time at the same stop | yes | yes | OTP: parameter that applies to all transfers unless overridden in transfers.txt|
+| | use complete list of enumerated transfers | yes | yes | OTP: switch to use only transfers.txt instead of street network|
+| | interlining transfers (blockId) | yes | yes | |
+| | maximum connection duration | yes | yes | OTP: very easy to extend or parameterize this behavior|
+| | banning routes/stops/trips | yes | yes | Avoid using specific route/stop/trip in result|
+| | Wheel chair accessibility | yes | yes | Biggest problem is data in input files, OTP uses per-stop and per-vehicle info|
+| | local traffic ban | yes | no | "ITL": you can't take intercity trains for local trips|
+| | board/alight (dis)allowed  | yes | yes | GTFS pick up and drop off type|
+| | Demand responsive transit with stop time | yes | maybe | OTP: We may actually handle this with a "call agency" message|
+| | Demand responsive transit with stop point | yes | no | |
+| | Demand responsive transit via zones | yes | no | Instead of stops, the line passes through a series of services zones|
+| | Demand responsive transit for wheelchair | no | no | |
+| | Detail: intermediate stops and route sub-shape | yes | yes | List of all stations the train passes through with timings|
+| |  |  |  | |
+|Street network | Bike share | yes | yes with rt | |
+| | Car park | yes | yes | |
+| | bike | yes | yes | OTP: use bike path, slope|
+| | Car only | yes | yes | navitia: using park and ride|
+| | turn restriction | in progress | yes | |
+| | one way | yes | yes | navitia: wrong one way at the arrival|
+| | speed by segment | in progress | yes | based on OSM speed tags, or on real-time congestion|
+| | handicap accessibility | no | yes | OTP: fauteuil roulant seulement, OSM wheelchair=false tag and maximum slope|
+| | turn by turn directions | yes | yes | OTP: roundabout |
+| |  |  |  | |
+|Alternatives | Optimization criteria managing |  |  | |
+| | Y connection: earliest of equiv. transfers | yes | so-so | Navitia finds transfer with longest wait; OTP has addressed this problem, but not certain to still work optimally|
+| | Transfer point selection on common trunk | yes | maybe | Navitia finds transfer with longest wait within the transfers.txt file; OTP attempts to respect transfers.txt preferred transfers|
+| | Three-pass transfer length compression | yes | so-so | OTP does three passes, but restricted to exactly the same routes. After switch to RAPTOR OTP will do true re-optimization.|
+| |  |  |  | |
+|Real time | Messages attached to objects (route, line...) | yes | yes | GTFS-RT "alerts"|
+| | Closing and cancellations (stop, trip...) | yes | yes | Navitia: can take one minute to appear. OTP: applied instantly. Both use Copy on Write snapshots, but Navitia makes a full deep copy and OTP uses hierarchical targeted copying.|
+| | Next departure times at a given stop point | yes | yes |  OTP: streaming.|
+| | Delay/modification of stop times for vehicle | yes | yes | Navitia: takes a minute; OTP: streaming. We agree that propagating delays down the line is an upstream data processing step (external module) |
