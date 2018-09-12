@@ -14,3 +14,4 @@ This is list of thing that we might to do in the future. Order isn't significant
   - add multiple layers of cache
   - containerize everything
   - Artemis
+  - Improve CI with at least docker tests (ed)
