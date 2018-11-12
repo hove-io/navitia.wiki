@@ -20,7 +20,7 @@ The reserve team, shown on the previous diagram, is made up of:
   Warning: gtfs2ed will soon be replaced by our gtfs2ntfs converter, please check
   [navitia_model](https://github.com/CanalTP/navitia_model)
 * Perturbation connectors whose job is to translate different kinds of perturbations into navitia's model
-* ed2nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
+* Ed2Nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
 * nav2RT which is describe below...
 
 # [Jörmungandr](http://en.wikipedia.org/wiki/Jormungandr)
@@ -75,7 +75,9 @@ To fill Ed, there are many connectors (gtfs2Ed for example). Some could need sma
 The database engine is postgresql with postgis extension. The database model will come very soon (we're currently working on it...)
 
 ## gtfs2ed
-gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference) file. Ed can store more specific object properties than gtfs: accessibility data, comments, specific on-demand-transport data, traffic policy... All of them are shown in the Ed database model. If you need one piece of that kind of data which is not managed by gtfs, you will need to produce another connector, and to append it in Tyr (like fusio2ed for example).
+gtfs2ed feed Ed with [gtfs](https://developers.google.com/transit/gtfs/reference) file. Ed can store more specific object properties than gtfs: accessibility data, comments, specific on-demand-transport data, traffic policy... All of them are shown in the Ed database model. If you need one piece of that kind of data which is not managed by gtfs, you will need to produce another connector, and to append it in Tyr (like fusio2ed which manages NTFS transport data format, for example).  
+:warning: Warning :warning: : gtfs2ed will soon be replaced by our gtfs2ntfs converter, please check
+[navitia_model](https://github.com/CanalTP/navitia_model)
 
 ## nav2RT
 (whom real name should be nav2RT2nav, but...)
