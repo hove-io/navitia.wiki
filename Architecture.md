@@ -17,7 +17,7 @@ The reserve team, shown on the previous diagram, is made up of:
 * osm2ed which can fill Ed with some nodes and ways form OpenStreetMap database (take extracts from [openstreetmap extract form geofabrik](http://download.geofabrik.de/) for example)
 * NTFS2Ed (fusio2ed in codebase) which is able to put public transport data (NTFS format) into Ed.
 * GTFS2Ed which is able to put public transport data (GTFS format) into Ed.  
-  Warning: gtfs2ed will soon be replaced by our gtfs2ntfs converter, please check
+  :warning: : gtfs2ed will soon be replaced by our gtfs2ntfs converter, please check
   [navitia_model](https://github.com/CanalTP/navitia_model)
 * Perturbation connectors whose job is to translate different kinds of perturbations into navitia's model
 * Ed2Nav which has the right to feed Kraken with a specific file called "data.nav.lz4"
