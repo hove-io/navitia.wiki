@@ -39,6 +39,8 @@ The last layer of test is **Artemis**, our non regression tests.
 
 When running tests (`make test`), all the tests but **Artemis** are run. **Artemis** is in a separate repository and is run continuously on the navitia repository since it's duration is quite important.
 
+https://codecov.io/gh/CanalTP/navitia
+
 # Unit tests
 We use [boost unit test](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf.html) for the c++ unit test framework and  [nose test](https://nose.readthedocs.org/en/latest/) as the python test framework. When possible we use [doc test](https://docs.python.org/2/library/doctest.html) as functions documentation.
 
