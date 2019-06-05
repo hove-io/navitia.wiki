@@ -11,6 +11,7 @@ If you want to know the next features we are working on, take a look at [roadmap
 
 Now, if you want some technical specifications :
 * [Architecture overview](https://github.com/CanalTP/navitia/wiki/Architecture)
+* [Many technical documentation](https://github.com/CanalTP/navitia/tree/dev/documentation/rfc)
 * [How miscellaneous stuff are working](How-miscellaneous-stuff-are-working)
 * We are currently working on lots of documentations, so stay tuned!
 
