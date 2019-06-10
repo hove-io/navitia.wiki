@@ -36,3 +36,5 @@ The PT (public transport) algorithm has to be Kraken, which is based on Raptor. 
 
 # disruptions
 Please read the [RFC](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/disruptions_periods.md)
+
+Some extra information on "line section" disruption [here](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/line_sections.md)
