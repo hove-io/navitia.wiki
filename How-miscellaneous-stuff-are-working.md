@@ -24,7 +24,9 @@ TODO: filters and sort
 
 # journeys
 
-Based on Raptor. But with lots of enhancements to be descripted here...
+Journeys are multi-modal and can take into account many algorithms as describe [here](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/distributed.md)
+
+The PT (public transport) algorithm has to be Kraken, which is based on Raptor. But with lots of enhancements to be descripted here...
 
 # route_schedules and stop_schedules
 
