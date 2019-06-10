@@ -33,6 +33,7 @@ Some ride sharing stuff can be find [here](https://github.com/CanalTP/navitia/bl
 # route_schedules and stop_schedules
 
 [Sorting the vehicles in a time table](Sorting-the-vehicles-in-a-time-table)
+[Sorting the vehicles in a route schedule](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/sorting_vehicles_route_schedules.md)
 
 # departures and arrivals
 
@@ -40,3 +41,7 @@ Some ride sharing stuff can be find [here](https://github.com/CanalTP/navitia/bl
 Please read the [RFC](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/disruptions_periods.md)
 
 Some extra information on "line section" disruption [here](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/line_sections.md)
+
+# exploring data
+
+https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/ptref_grammar.md
