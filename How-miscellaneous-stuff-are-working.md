@@ -32,8 +32,7 @@ Some ride sharing stuff can be find [here](https://github.com/CanalTP/navitia/bl
 
 # route_schedules and stop_schedules
 
-[Sorting the vehicles in a time table](Sorting-the-vehicles-in-a-time-table)
-[Sorting the vehicles in a route schedule](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/sorting_vehicles_route_schedules.md)
+[Sorting the vehicles in time tables](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/sorting_vehicles_route_schedules.md)
 
 # departures and arrivals
 
