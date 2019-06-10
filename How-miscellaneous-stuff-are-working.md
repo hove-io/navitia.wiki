@@ -18,6 +18,7 @@ Here is the different phases of searching
 4. house number management
 5. 3-grams on words that remain
 
+More information at [autocomplete RFC](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/autocomplete.md)
 TODO: filters and sort
 
 # journeys
