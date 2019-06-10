@@ -7,7 +7,7 @@ Navitia is written in python/c++, here are some alternatives:
 
 More information on differences between these applications here: https://github.com/CanalTP/navitia/wiki/OpenTripPlanner-and-Navitia-comparison
 
-If you want to know the next features we are working on, take a look at [roadmap-to-december](https://github.com/CanalTP/navitia/wiki/Roadmap-to-december)
+If you want to know the next features we are working on, take a look at [roadmap](https://github.com/CanalTP/navitia/wiki/Technical-roadmap)
 
 Now, if you want some technical specifications :
 * [Architecture overview](https://github.com/CanalTP/navitia/wiki/Architecture)
