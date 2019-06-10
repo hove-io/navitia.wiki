@@ -19,6 +19,7 @@ Here is the different phases of searching
 5. 3-grams on words that remain
 
 More information at [autocomplete RFC](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/autocomplete.md)
+
 TODO: filters and sort
 
 # journeys
@@ -30,3 +31,6 @@ Based on Raptor. But with lots of enhancements to be descripted here...
 [Sorting the vehicles in a time table](Sorting-the-vehicles-in-a-time-table)
 
 # departures and arrivals
+
+# disruptions
+Please read the [RFC](https://github.com/CanalTP/navitia/blob/dev/documentation/rfc/disruptions_periods.md)
