@@ -1,23 +1,29 @@
-# Tada!
+# Navitia Architecture
 
-![navitia's architecture](images/archi-v2.png)
+![navitia's simplified architecture](images/archi-v2.png)
+
+The full version:
+![navitia's architecture](images/archi-full.png)
+
 
 # Overview
 Navitia is made up multiple components, some are in this repository, some are in others.
-In this repositiry we have core services of navitia:
+In this repository we have core services of navitia:
 
   - Kraken
   - Jormungandr
   - ED
   - Tyr
 
-The others services are:
+    The others services are:
 
   - [Mimirsbrunn](https://github.com/CanalTP/mimirsbrunn)
   - [Chaos](https://github.com/CanalTP/chaos)
   - [Kronos](https://github.com/CanalTP/kronos)
   - [Kirin](https://github.com/CanalTP/kirin)
   - [Statitics logger](https://github.com/CanalTP/navitia-stat-logger) and [analyzer](https://github.com/CanalTP/spark-stat-analyzer)
+  - [valhalla](https://github.com/valhalla/valhalla/) and our declinaison of it:
+      [asgard](https://github.com/canaltp/asgard)
 
 
 ## Tyr
