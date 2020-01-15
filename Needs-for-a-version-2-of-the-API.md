@@ -27,6 +27,12 @@ If you want to oppose some idea, just add a pros/cons section to it.
 
 * We have the possibility to activate/deactivate heavy parts of the responses, but maybe using GraphQL can be nice. The cost on response-time and on maintenance has to be watched, though.
 
+## notes and exceptions
+
+* For queries "/route_schedules", "/stop_schedules" and "/journeys", there are sections "notes" and "exceptions" at the root-level of the response. 
+The link to these sections should only contain the keys: "id", "internel" and "rel" to avoid info duplication.
+
+
 # services
 
 ## places
